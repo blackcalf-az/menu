@@ -149,3 +149,32 @@ footer a { text-underline-offset: 3px; }
   background: var(--surface);
 }
 .dish-description:not([hidden]) { margin-bottom: 12px; }
+
+.categories { scrollbar-width: none; }
+.categories::-webkit-scrollbar { display: none; }
+.languages {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.languages button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: .875rem;
+}
+.languages button[aria-pressed="true"] {
+  border-color: var(--line);
+  color: var(--accent);
+  background: var(--surface);
+}
+.brand-logo {
+  display: block;
+  width: clamp(65px, 14vw, 106px);
+  height: auto;
+}
+html[lang="ru"] h1 { font-family: Onest, system-ui, sans-serif; }

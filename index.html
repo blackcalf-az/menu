@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Black Calf · Menyu</title>
 <link rel="stylesheet" href="restaurant/style.css">
 <link rel="stylesheet" href="restaurant/embers.css">
@@ -12,10 +13,16 @@
 </head>
 <body data-ember="coal">
 <main>
+  <nav class="languages" aria-label="Dil">
+    <button type="button" data-lang="az" lang="az" aria-label="Azərbaycanca" aria-pressed="true">AZ</button>
+    <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+    <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button>
+  </nav>
   <header class="hero">
     <div class="hero-copy">
-      <p class="brand">BLACK CALF</p>
-      <h1>Dürüm.<br> Kabab.</h1>
+      <img class="brand-logo" src="restaurant/brand.png" width="300" height="268" alt="Black Calf">
+      <h1><span class="hero-wrap">Dürüm</span>.<br> <span class="hero-kebab">Kabab</span>.</h1>
       <a class="hero-link" href="#menu">Menyuya bax</a>
     </div>
     <div class="hero-photo" role="img" aria-label="Dürüm Lülə"></div>

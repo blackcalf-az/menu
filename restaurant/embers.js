@@ -2,11 +2,19 @@ const nav = document.querySelector('.categories');
 const detail = document.querySelector('#details');
 const dishPhoto = detail.querySelector('.dish-photo');
 const directory = document.querySelector('.sections');
-const format = new Intl.NumberFormat('az-AZ', {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
+const labels = {
+  az: { title: 'Menyu', open: 'Menyuya bax', close: 'Bağla', language: 'Dil', categories: 'Menyu bölmələri', wrap: 'Dürüm', kebab: 'Kabab', photo: 'Dürüm Lülə' },
+  ru: { title: 'Меню', open: 'Смотреть меню', close: 'Закрыть', language: 'Язык', categories: 'Разделы меню', wrap: 'Дюрюм', kebab: 'Кебаб', photo: 'Дюрюм с люля' },
+  en: { title: 'Menu', open: 'View menu', close: 'Close', language: 'Language', categories: 'Menu sections', wrap: 'Dürüm', kebab: 'Kebab', photo: 'Lula kebab dürüm' },
+  tr: { title: 'Menü', open: 'Menüyü aç', close: 'Kapat', language: 'Dil', categories: 'Menü bölümleri', wrap: 'Dürüm', kebab: 'Kebap', photo: 'Lüle kebap dürüm' },
+};
+let language = 'az';
+let format;
 const price = (value) => `${format.format(value)} ₼`;
+const localizedDish = (dish) => dish.translations[language] ?? dish;
+const languageNav = document.querySelector('.languages');
+const languageButtons = [...languageNav.querySelectorAll('button')];
+
 const textElement = (tag, content, className = '') => {
   const element = document.createElement(tag);
   element.className = className;
@@ -15,7 +23,8 @@ const textElement = (tag, content, className = '') => {
 };
 
 function openDish(dish) {
-  detail.querySelector('h2').textContent = dish.name;
+  const localized = localizedDish(dish);
+  detail.querySelector('h2').textContent = localized.name;
   detail.querySelector('.dish-meta').textContent = dish.weight
     ? `${price(dish.price)} · ${dish.weight} q`
     : price(dish.price);
@@ -24,15 +33,15 @@ function openDish(dish) {
     const image = document.createElement('img');
     image.width = 760;
     image.height = 760;
-    image.alt = dish.name;
+    image.alt = localized.name;
     image.decoding = 'async';
     image.addEventListener('error', () => image.remove(), { once: true });
     image.src = 'restaurant/' + dish.previewImage.replace('restaurant-photos/', 'restaurant-details/');
     dishPhoto.append(image);
   }
   const description = detail.querySelector('.dish-description');
-  description.textContent = dish.desc;
-  description.hidden = !dish.desc;
+  description.textContent = localized.desc;
+  description.hidden = !localized.desc;
   detail.querySelector('.variants').replaceChildren(...dish.variants.map((variant) =>
     textElement('li', `${variant.name} · ${price(variant.price)}`)));
   detail.showModal();
@@ -42,17 +51,17 @@ detail.addEventListener('close', () => {
   if (!detail.open) dishPhoto.replaceChildren();
 });
 
-const sections = menu.map((category, index) => {
+const sections = menu.map((category) => {
   const section = document.createElement('section');
   section.className = 'menu-section';
-  section.id = `section-${index + 1}`;
+  section.id = category.id;
   const heading = textElement('h3', category.name);
   heading.id = `${section.id}-title`;
   section.setAttribute('aria-labelledby', heading.id);
   const list = document.createElement('div');
   list.className = 'items';
 
-  for (const dish of category.items) {
+  const itemLabels = category.items.map((dish) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'item';
@@ -71,18 +80,49 @@ const sections = menu.map((category, index) => {
       photo.decoding = 'async';
       thumbnail.append(photo);
     }
-    button.append(textElement('span', dish.name, 'item-name'), textElement('span', price(dish.price), 'price'), plus, thumbnail);
+    const name = textElement('span', '', 'item-name');
+    const amount = textElement('span', '', 'price');
+    button.append(name, amount, plus, thumbnail);
     button.addEventListener('click', () => openDish(dish));
     list.append(button);
-  }
+    return { dish, name, amount };
+  });
 
   const link = textElement('a', category.name, 'category');
   link.href = `#${section.id}`;
   nav.append(link);
   section.append(heading, list);
   directory.append(section);
-  return { section, link };
+  return { section, link, heading, category, itemLabels };
 });
+
+function setLanguage(value) {
+  language = value;
+  format = new Intl.NumberFormat(language, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const copy = labels[language];
+  document.documentElement.lang = language;
+  document.title = `Black Calf · ${copy.title}`;
+  document.querySelector('.hero-wrap').textContent = copy.wrap;
+  document.querySelector('.hero-kebab').textContent = copy.kebab;
+  document.querySelector('.hero-link').textContent = copy.open;
+  document.querySelector('.hero-photo').setAttribute('aria-label', copy.photo);
+  document.querySelector('#menu-title').textContent = copy.title;
+  detail.querySelector('.close').setAttribute('aria-label', copy.close);
+  languageNav.setAttribute('aria-label', copy.language);
+  nav.setAttribute('aria-label', copy.categories);
+  for (const button of languageButtons) button.setAttribute('aria-pressed', String(button.dataset.lang === language));
+  for (const { heading, link, category, itemLabels } of sections) {
+    heading.textContent = link.textContent = category.translations[language] ?? category.name;
+    for (const { dish, name, amount } of itemLabels) {
+      name.textContent = localizedDish(dish).name;
+      amount.textContent = price(dish.price);
+    }
+  }
+}
+
+for (const button of languageButtons) button.addEventListener('click', () => setLanguage(button.dataset.lang));
+const requestedLanguage = new URLSearchParams(location.search).get('lang');
+setLanguage(Object.hasOwn(labels, requestedLanguage) ? requestedLanguage : 'az');
 
 let current;
 function setCurrent(entry) {
