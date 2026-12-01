@@ -6,22 +6,35 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Black Calf · Menyu</title>
+<meta property="og:title" content="Black Calf · Menyu">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blackcalf-az.github.io/menu/">
+<meta property="og:image" content="https://blackcalf-az.github.io/menu/restaurant/menu-share-silk.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="560">
+<meta property="og:image:alt" content="Black Calf · KABAB · DÜRÜM · FAST FOOD">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="restaurant/brand-bull.png" type="image/png">
 <link rel="stylesheet" href="restaurant/style.css">
 <link rel="stylesheet" href="restaurant/playfair.css?v=1">
 <link rel="stylesheet" href="restaurant/embers.css?v=11">
 <link rel="stylesheet" href="restaurant/champagne.css?v=1">
 <link rel="stylesheet" href="restaurant/logo-motion.css?v=2">
-<script defer src="restaurant/menu.js?v=2"></script>
+<script defer src="restaurant/menu.js?v=3"></script>
 <script defer src="restaurant/share-card.js?v=11"></script>
 <script defer src="restaurant/embers.js?v=8"></script>
 <script defer src="restaurant/logo-motion.js?v=2"></script>
-<link rel="stylesheet" href="restaurant/menu-design.css?v=1">
+<link rel="stylesheet" href="restaurant/menu-design.css?v=2">
 <script defer src="restaurant/menu-design.js?v=1"></script>
+<script defer src="restaurant/top-share.js?v=1"></script>
 </head>
 <body data-ember="coal">
 
 <main>
   <div class="language-placement">
+    <button type="button" class="menu-share" aria-label="Menyunu paylaş">
+      <span class="share-symbol" aria-hidden="true"><span></span></span>
+    </button>
     <nav id="language-options" class="languages" aria-label="Dil">
       <button type="button" data-lang="az" lang="az" aria-label="Azərbaycanca" aria-pressed="true">AZ</button>
       <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
@@ -29,6 +42,8 @@
       <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button>
     </nav>
   </div>
+  <p class="menu-share-status" role="status" hidden></p>
+  <input class="menu-share-url" type="url" readonly aria-label="Menyu linki" hidden>
   <header class="hero">
     <div class="hero-copy">
       <span class="brand-motion-anchor"><span class="brand-medallion"><img class="brand-logo" src="restaurant/brand-bull.png" width="360" height="360" alt=""></span></span>

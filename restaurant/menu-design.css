@@ -239,3 +239,85 @@ body[data-ember="coal"] #details .dish-contacts .dish-delivery {
 }
 body[data-ember="coal"] #details .dish-contacts .menu-address { border-color: transparent; background: transparent; }
 body[data-ember="coal"] #details .dish-contacts .address-pin { color: currentColor; }
+
+.menu-share {
+  display: inline-flex;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid #888f9c;
+  border-radius: 999px;
+  background: #414752;
+  color: #fff1d2;
+  box-shadow: inset 0 1px #ffffff2e, 0 4px 9px #171a2140;
+  font: 700 .875rem Onest, system-ui, sans-serif;
+  white-space: nowrap;
+}
+.menu-share:focus-visible { outline-color: #ffe3a7; }
+.share-symbol {
+  position: relative;
+  display: inline-block;
+  width: 19px;
+  height: 20px;
+}
+.share-symbol::before {
+  content: "";
+  position: absolute;
+  inset: 7px 2px 1px;
+  border: 1.5px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 3px;
+}
+.share-symbol span {
+  position: absolute;
+  inset: 2px auto auto 9px;
+  height: 11px;
+  border-left: 1.5px solid currentColor;
+}
+.share-symbol::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  width: 7px;
+  height: 7px;
+  border-top: 1.5px solid currentColor;
+  border-left: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.menu-share {
+  width: 54px;
+  height: 54px;
+}
+.share-symbol { transform: scale(1.16); }
+
+.menu-share-status:not([hidden]) { margin: 0 0 8px; color: #f7e2b1; }
+.menu-share-url:not([hidden]) {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border: 1px solid #888f9c;
+  border-radius: 8px;
+  color: #fff1d2;
+  background: #414752;
+  font: inherit;
+}
+
+
+body[data-ember="coal"] .language-placement {
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+body[data-ember="coal"] .sections { padding-bottom: 0; }
+body[data-ember="coal"] footer.delivery {
+  margin-top: 84px;
+  padding-top: 14px;
+  border-top: 1px solid #707784;
+}

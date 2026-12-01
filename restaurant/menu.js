@@ -175,6 +175,7 @@ const menu = [
         "price": 10.0,
         "desc": "Burger Toyuq + Fri + İçki (Ayran/Cola)",
         "variants": [],
+        "previewImage": "restaurant-photos/burger-chicken-combo.jpg",
         "translations": {
           "ru": {
             "name": "Комбо с куриным бургером",
