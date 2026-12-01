@@ -211,7 +211,7 @@ body.dialog-open {
 .share-preview:not([hidden]) {
   display: block;
   margin: 12px auto;
-  width: min(100%, 280px);
+  width: min(100%, 280px, 45dvh);
   height: auto;
   border: 1px solid var(--line);
   border-radius: 10px;

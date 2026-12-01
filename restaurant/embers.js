@@ -223,6 +223,12 @@ function resetShare() {
   shareFile = undefined;
 }
 
+function scrollToSharing() {
+  const offset = sharing.getBoundingClientRect().top - detail.getBoundingClientRect().top;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  detail.scrollTo({ top: detail.scrollTop + offset - 12, behavior: reduceMotion ? 'instant' : 'smooth' });
+}
+
 shareToggle.addEventListener('click', async () => {
   if (!sharing.hidden) {
     resetShare();
@@ -234,6 +240,7 @@ shareToggle.addEventListener('click', async () => {
   sharing.hidden = false;
   shareToggle.setAttribute('aria-expanded', 'true');
   shareStatus.textContent = copy.preparing;
+  scrollToSharing();
   try {
     const { name } = localizedDish(dish);
     const photo = dish.previewImage ? 'restaurant/' + dish.previewImage.replace('restaurant-photos/', 'restaurant-details/') : '';
@@ -247,6 +254,7 @@ shareToggle.addEventListener('click', async () => {
     shareDownload.hidden = false;
     shareNative.hidden = !navigator.share;
     shareStatus.textContent = '';
+    scrollToSharing();
   } catch {
     if (version === shareVersion) shareStatus.textContent = copy.unavailable;
   }

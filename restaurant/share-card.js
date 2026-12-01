@@ -51,16 +51,15 @@ async function drawShareCard({ name, amount, photo, phone, address, delivery }) 
   }
 
   if (dish) {
-    context.save();
+    const frame = { x: 52, y: 162, width: 616, height: 448 };
+    context.fillStyle = '#261c17';
     context.beginPath();
-    context.roundRect(52, 162, 616, 448, 22);
-    context.clip();
-    const scale = Math.max(616 / dish.naturalWidth, 448 / dish.naturalHeight);
-    const width = 616 / scale;
-    const height = 448 / scale;
-    context.drawImage(dish, (dish.naturalWidth - width) / 2, (dish.naturalHeight - height) / 2,
-      width, height, 52, 162, 616, 448);
-    context.restore();
+    context.roundRect(frame.x, frame.y, frame.width, frame.height, 22);
+    context.fill();
+    const scale = Math.min((frame.width - 16) / dish.naturalWidth, (frame.height - 16) / dish.naturalHeight);
+    const width = dish.naturalWidth * scale;
+    const height = dish.naturalHeight * scale;
+    context.drawImage(dish, frame.x + (frame.width - width) / 2, frame.y + (frame.height - height) / 2, width, height);
   } else {
     context.fillStyle = '#35251c';
     context.beginPath();
