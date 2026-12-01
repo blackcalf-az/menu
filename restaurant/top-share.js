@@ -2,21 +2,19 @@
   const menuShare = document.querySelector('.menu-share');
   const menuShareStatus = document.querySelector('.menu-share-status');
   const menuShareUrl = document.querySelector('.menu-share-url');
-  const menuShareDownload = document.querySelector('.menu-share-download');
   let imageFile;
 
   const menuShareCopy = {
-    az: { title: 'Menyunu paylaş', copied: 'Menyu linki kopyalandı.', url: 'Menyu linki', save: 'Şəkli saxla' },
-    ru: { title: 'Поделиться меню', copied: 'Ссылка на меню скопирована.', url: 'Ссылка на меню', save: 'Сохранить картинку' },
-    en: { title: 'Share the menu', copied: 'Menu link copied.', url: 'Menu link', save: 'Save image' },
-    tr: { title: 'Menüyü paylaş', copied: 'Menü bağlantısı kopyalandı.', url: 'Menü bağlantısı', save: 'Görseli kaydet' },
+    az: { title: 'Menyunu paylaş', copied: 'Menyu linki kopyalandı.', url: 'Menyu linki' },
+    ru: { title: 'Поделиться меню', copied: 'Ссылка на меню скопирована.', url: 'Ссылка на меню' },
+    en: { title: 'Share the menu', copied: 'Menu link copied.', url: 'Menu link' },
+    tr: { title: 'Menüyü paylaş', copied: 'Menü bağlantısı kopyalandı.', url: 'Menü bağlantısı' },
   };
 
   function refreshMenuShareLabel() {
     const copy = menuShareCopy[document.documentElement.lang] ?? menuShareCopy.az;
     menuShare.setAttribute('aria-label', copy.title);
     menuShareUrl.setAttribute('aria-label', copy.url);
-    menuShareDownload.setAttribute('aria-label', copy.save);
     menuShareStatus.hidden = true;
     menuShareUrl.hidden = true;
   }
@@ -58,7 +56,6 @@
       }
     }
 
-    menuShareDownload.hidden = false;
     try {
       await navigator.clipboard.writeText(url);
       menuShareUrl.hidden = true;

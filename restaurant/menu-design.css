@@ -331,24 +331,3 @@ body[data-ember="coal"] footer.delivery {
   padding-top: 14px;
   border-top: 1px solid #707784;
 }
-
-
-.menu-share-tools { display: flex; align-items: center; gap: 5px; }
-.menu-share-download:not([hidden]) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid #888f9c;
-  border-radius: 50%;
-  background: #414752;
-  color: #fff1d2;
-}
-.menu-share-download .share-symbol { transform: none; }
-.menu-share-download .share-symbol::after { top: 6px; transform: rotate(225deg); }
-@media (max-width: 350px) {
-  body[data-ember="coal"] .language-placement:has(.menu-share-download:not([hidden])) {
-    flex-wrap: wrap-reverse;
-  }
-}
