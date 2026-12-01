@@ -296,7 +296,17 @@ body[data-ember="coal"] #details .dish-contacts .address-pin { color: currentCol
 }
 .share-symbol { transform: scale(1.16); }
 
-.menu-share-status:not([hidden]) { margin: 0 0 8px; color: #f7e2b1; }
+/* Keep clipboard confirmation available to assistive technology. */
+.menu-share-status:not([hidden]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .menu-share-url:not([hidden]) {
   display: block;
   width: 100%;
@@ -320,4 +330,25 @@ body[data-ember="coal"] footer.delivery {
   margin-top: 84px;
   padding-top: 14px;
   border-top: 1px solid #707784;
+}
+
+
+.menu-share-tools { display: flex; align-items: center; gap: 5px; }
+.menu-share-download:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #888f9c;
+  border-radius: 50%;
+  background: #414752;
+  color: #fff1d2;
+}
+.menu-share-download .share-symbol { transform: none; }
+.menu-share-download .share-symbol::after { top: 6px; transform: rotate(225deg); }
+@media (max-width: 350px) {
+  body[data-ember="coal"] .language-placement:has(.menu-share-download:not([hidden])) {
+    flex-wrap: wrap-reverse;
+  }
 }
