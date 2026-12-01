@@ -1,0 +1,46 @@
+body .flying-medallion { display: none; }
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root block)) and (animation-range: 0px 200px) {
+    body.logo-motion-ready .hero .brand-medallion {
+      animation: hide-stationary-logo linear forwards;
+      animation-timeline: scroll(root block);
+      animation-range: var(--logo-scroll-start) var(--logo-scroll-end);
+    }
+
+    body.logo-motion-ready .flying-medallion {
+      display: grid;
+      position: fixed;
+      z-index: 3;
+      top: 0;
+      left: 50%;
+      width: var(--logo-size);
+      opacity: 0;
+      pointer-events: none;
+      animation: dock-logo linear forwards;
+      animation-timeline: scroll(root block);
+      animation-range: var(--logo-scroll-start) var(--logo-scroll-end);
+    }
+
+    body.logo-motion-ready.dialog-open .flying-medallion { visibility: hidden; }
+
+    @keyframes hide-stationary-logo {
+      from, to { opacity: 0; }
+    }
+
+    @keyframes dock-logo {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, calc(var(--logo-center-start) - 50%)) scale(1);
+      }
+      76% {
+        opacity: 1;
+        transform: translate(-50%, calc(env(safe-area-inset-top, 0px) + 17px - 50%)) scale(.32);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, calc(env(safe-area-inset-top, 0px) - 8px - 50%)) scale(.14);
+      }
+    }
+  }
+}
