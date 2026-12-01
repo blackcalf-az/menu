@@ -1,46 +1,45 @@
-body .flying-medallion { display: none; }
+.brand-motion-anchor { display: block; }
 
 @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll(root block)) and (animation-range: 0px 200px) {
-    body.logo-motion-ready .hero .brand-medallion {
-      animation: hide-stationary-logo linear forwards;
+    body[data-ember="coal"] .hero { overflow: visible; }
+
+    .brand-motion-anchor .brand-medallion {
+      position: relative;
+      animation: drift-to-edge linear both;
       animation-timeline: scroll(root block);
       animation-range: var(--logo-scroll-start) var(--logo-scroll-end);
     }
 
-    body.logo-motion-ready .flying-medallion {
-      display: grid;
-      position: fixed;
-      z-index: 3;
-      top: 0;
-      left: 50%;
-      width: var(--logo-size);
+    .brand-medallion::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border-top: 4px solid #fff2bd;
+      box-shadow: 0 -6px 12px #ffe0a8b8, inset 0 7px 12px #ffe6a285;
+      mask-image: linear-gradient(#000 5%, #0000 54%);
       opacity: 0;
       pointer-events: none;
-      animation: dock-logo linear forwards;
+      animation: glow-at-edge linear both;
       animation-timeline: scroll(root block);
       animation-range: var(--logo-scroll-start) var(--logo-scroll-end);
     }
 
-    body.logo-motion-ready.dialog-open .flying-medallion { visibility: hidden; }
+    body.dialog-open .brand-medallion { visibility: hidden; }
 
-    @keyframes hide-stationary-logo {
-      from, to { opacity: 0; }
+    @keyframes drift-to-edge {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      45% { transform: translateY(9px) scale(.68); opacity: 1; }
+      76% { transform: translateY(19px) scale(.32); opacity: .94; }
+      100% { transform: translateY(32px) scale(.14); opacity: 0; }
     }
 
-    @keyframes dock-logo {
-      0% {
-        opacity: 1;
-        transform: translate(-50%, calc(var(--logo-center-start) - 50%)) scale(1);
-      }
-      76% {
-        opacity: 1;
-        transform: translate(-50%, calc(env(safe-area-inset-top, 0px) + 17px - 50%)) scale(.32);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, calc(env(safe-area-inset-top, 0px) - 8px - 50%)) scale(.14);
-      }
+    @keyframes glow-at-edge {
+      0%, 28% { opacity: 0; }
+      59% { opacity: .56; }
+      76% { opacity: 1; }
+      100% { opacity: 0; }
     }
   }
 }
