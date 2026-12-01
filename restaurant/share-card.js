@@ -20,19 +20,23 @@ async function drawShareCard({ name, amount, photo, phone, address, delivery }) 
   canvas.width = 720;
   canvas.height = 1000;
   const context = canvas.getContext('2d');
-  const gold = '#ffae72';
-  const cream = '#fff5e9';
+  const gold = '#454b55';
+  const ink = '#363b44';
 
   const background = context.createLinearGradient(0, 0, 720, 1000);
-  background.addColorStop(0, '#45291b');
-  background.addColorStop(.68, '#171310');
+  background.addColorStop(0, '#454b55');
+  background.addColorStop(.68, '#2a2e35');
   context.fillStyle = background;
   context.fillRect(0, 0, 720, 1000);
-  context.strokeStyle = '#8a593c';
+  context.strokeStyle = '#d8be85';
   context.lineWidth = 2;
-  context.strokeRect(22, 22, 676, 956);
+  context.fillStyle = '#fff7e4';
+  context.beginPath();
+  context.roundRect(22, 22, 676, 956, 27);
+  context.fill();
+  context.stroke();
 
-  const write = (text, y, size, color = cream) => {
+  const write = (text, y, size, color = ink) => {
     context.font = `700 ${size}px system-ui, sans-serif`;
     context.fillStyle = color;
     context.textAlign = 'center';
@@ -41,7 +45,12 @@ async function drawShareCard({ name, amount, photo, phone, address, delivery }) 
   if (logo) {
     const width = 136;
     const height = width * logo.naturalHeight / logo.naturalWidth;
-    context.drawImage(logo, 68, 100 - height / 2, width, height);
+    context.fillStyle = '#303239';
+    context.beginPath();
+    context.arc(137, 100, 57, 0, 2 * Math.PI);
+    context.fill();
+    context.stroke();
+    context.drawImage(logo, 95, 58, 84, 84);
     context.font = '700 64px Georgia, serif';
     context.fillStyle = gold;
     context.textAlign = 'left';
@@ -52,10 +61,6 @@ async function drawShareCard({ name, amount, photo, phone, address, delivery }) 
 
   if (dish) {
     const frame = { x: 52, y: 162, width: 616, height: 448 };
-    context.fillStyle = '#261c17';
-    context.beginPath();
-    context.roundRect(frame.x, frame.y, frame.width, frame.height, 22);
-    context.fill();
     const scale = Math.min((frame.width - 16) / dish.naturalWidth, (frame.height - 16) / dish.naturalHeight);
     const width = dish.naturalWidth * scale;
     const height = dish.naturalHeight * scale;
@@ -68,7 +73,7 @@ async function drawShareCard({ name, amount, photo, phone, address, delivery }) 
     context.drawImage(dish, x, y, width, height);
     context.restore();
   } else {
-    context.fillStyle = '#35251c';
+    context.fillStyle = '#454b55';
     context.beginPath();
     context.roundRect(52, 162, 616, 448, 22);
     context.fill();
@@ -84,31 +89,44 @@ async function drawShareCard({ name, amount, photo, phone, address, delivery }) 
       return { lines, width: Math.max(...lines.map((line) => context.measureText(line).width)) };
     });
     const [first, second] = candidates.reduce((best, next) => next.width < best.width ? next : best).lines;
-    write(first, 665, 52);
-    write(second, 718, 52);
+    write(first, 647, 52);
+    write(second, 700, 52);
   } else {
-    write(name, 691, 52);
+    write(name, 672, 52);
   }
-  write(amount, 783, 56, gold);
+  context.font = '700 56px system-ui, sans-serif';
+  const badgeWidth = context.measureText(amount).width + 38;
+  context.fillStyle = '#f5df9f';
   context.beginPath();
-  context.moveTo(72, 817);
-  context.lineTo(648, 817);
+  context.roundRect(360 - badgeWidth / 2, 721, badgeWidth, 66, 16);
+  context.fill();
+  write(amount, 770, 56, gold);
+  context.beginPath();
+  const dividerY = 801;
+  context.moveTo(72, dividerY);
+  context.lineTo(648, dividerY);
   context.stroke();
   context.font = '700 32px system-ui, sans-serif';
   const labelWidth = context.measureText(delivery).width;
   const iconSpace = moped ? 38 : 0;
   const deliveryX = 360 - (labelWidth + iconSpace) / 2;
-  if (moped) context.drawImage(moped, deliveryX, 836, 32, 24);
+  const contactLift = 10;
+  if (moped) {
+    context.save();
+    context.filter = 'grayscale(1) brightness(.42)';
+    context.drawImage(moped, deliveryX, 836 - contactLift, 32, 24);
+    context.restore();
+  }
   context.fillStyle = gold;
   context.textAlign = 'left';
-  context.fillText(delivery, deliveryX + iconSpace, 858);
-  write(phone, 908, 43);
+  context.fillText(delivery, deliveryX + iconSpace, 858 - contactLift);
+  write(phone, 908 - contactLift, 43);
 
   context.font = '700 32px system-ui, sans-serif';
   const addressWidth = context.measureText(address).width;
   const pinX = 360 - addressWidth / 2 - 10;
   context.save();
-  context.translate(pinX, 936);
+  context.translate(pinX, 936 - contactLift);
   context.strokeStyle = gold;
   context.lineWidth = 2;
   context.beginPath();
@@ -122,8 +140,8 @@ async function drawShareCard({ name, amount, photo, phone, address, delivery }) 
   context.stroke();
   context.restore();
   context.textAlign = 'left';
-  context.fillStyle = cream;
-  context.fillText(address, pinX + 20, 951);
+  context.fillStyle = ink;
+  context.fillText(address, pinX + 20, 951 - contactLift);
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Image unavailable')), 'image/jpeg', .88);
   });

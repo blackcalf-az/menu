@@ -1,0 +1,199 @@
+body[data-ember="coal"] { color-scheme: light; }
+body[data-ember="coal"] .item-thumbnail { background: var(--thumbnail); }
+body[data-ember="coal"] .menu-heading h2,
+body[data-ember="coal"] .menu-section h3,
+body[data-ember="coal"] .languages button,
+body[data-ember="coal"] .delivery h2 { color: var(--outside); }
+body[data-ember="coal"] .categories { margin-top: 10px; }
+body[data-ember="coal"] .delivery { border-color: var(--frame); color: var(--outside-muted); }
+body[data-ember="coal"] .delivery > a:not(.menu-address) { color: var(--outside); }
+body[data-ember="coal"] .delivery-icon {
+  background: var(--accent);
+  mask: url(delivery-moped.svg) center / contain no-repeat;
+}
+body[data-ember="coal"] .delivery-title .delivery-icon { background: var(--outside); }
+
+body[data-ember="coal"] {
+  --bg: #2a2e35;
+  --ink: #2e2c29;
+  --muted: #55514b;
+  --line: #dfd8cc;
+  --surface: #fff7e4;
+  --accent: #714519;
+  --on-accent: #fffaf0;
+  --outside: #f7f0e6;
+  --outside-muted: #d8d0c5;
+  --frame: #5b5c60;
+  --thumbnail: #ede6d8;
+  --champagne-panel: linear-gradient(150deg, #fbf0d2 0%, #f1dfb6 100%);
+  --price-background: #f5df9f;
+  --logo-medallion: #303239;
+}
+body[data-ember="coal"] main { max-width: 960px; }
+body[data-ember="coal"] .hero {
+  background: var(--champagne-panel);
+  border-color: #ddc994;
+  border-radius: 20px;
+}
+body[data-ember="coal"] .hero-copy {
+  padding-block: clamp(17px, 3vw, 30px) clamp(20px, 3vw, 33px);
+}
+body[data-ember="coal"] .brand-logo {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  object-fit: contain;
+}
+body[data-ember="coal"] .brand-medallion {
+  display: grid;
+  place-items: center;
+  width: clamp(92px, 20vw, 120px);
+  aspect-ratio: 1;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--logo-medallion);
+  box-shadow: 0 0 0 1px #f4dfb0, 0 0 0 3px #78633f;
+}
+body[data-ember="coal"] .hero h1 {
+  margin: 10px 0 5px;
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+}
+body[data-ember="coal"] .hero-tagline {
+  margin-bottom: 14px;
+  letter-spacing: .095em;
+}
+body[data-ember="coal"] .hero-link {
+  border-color: #33363d;
+  background: #33363d;
+  color: #fff6e3;
+}
+body[data-ember="coal"] .categories {
+  top: 8px;
+  gap: 4px;
+  padding: 5px 6px;
+  border: 1px solid #747b86;
+  border-radius: 12px;
+  background: #454b55;
+  box-shadow: 0 3px 9px #181c2440;
+}
+body[data-ember="coal"] .category {
+  color: #f9f7f2;
+}
+body[data-ember="coal"] .category:focus-visible {
+  outline-color: #ffe3a7;
+}
+body[data-ember="coal"] .category[aria-current="location"] {
+  background: linear-gradient(145deg, #fff0c9, #ebd39b);
+  border-color: #d9b66d;
+  border-radius: 8px;
+  color: #513312;
+  font-weight: 700;
+  box-shadow: inset 0 1px #fff8e7, 0 1px 2px #664b2424;
+}
+body[data-ember="coal"] .category::after { content: none; }
+body[data-ember="coal"] .menu-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+body[data-ember="coal"] .menu-section h3::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--frame);
+}
+body[data-ember="coal"] .item {
+  min-height: 78px;
+  background: var(--surface);
+  border-color: var(--line);
+  grid-template-columns: minmax(0, 1fr) auto clamp(52px, 17vw, 79px);
+  padding: 6px 7px 6px 13px;
+  border-radius: 12px;
+}
+body[data-ember="coal"] .item .price {
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: var(--price-background);
+  color: #52380f;
+  font-variant-numeric: tabular-nums;
+}
+body[data-ember="coal"] .item-thumbnail { border-radius: 8px; }
+body[data-ember="coal"] #details {
+  background: var(--surface);
+  border-color: var(--line);
+  border-radius: 15px;
+}
+body[data-ember="coal"] .dish-meta {
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--price-background);
+  color: #52380f;
+  font-variant-numeric: tabular-nums;
+}
+
+
+@font-face {
+  font-family: "Onest Cyrillic";
+  src: url(onest-400-ru.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0400-052F;
+}
+@font-face {
+  font-family: "Onest Cyrillic";
+  src: url(onest-700-ru.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0400-052F;
+}
+html[lang="ru"] body[data-ember="coal"] { font-family: "Onest Cyrillic", Onest, system-ui, sans-serif; }
+
+body[data-ember="coal"] #details .dialog-inner { position: relative; padding-top: 18px; }
+body[data-ember="coal"] #details form { position: absolute; top: 12px; right: 14px; }
+body[data-ember="coal"] #dish-title { min-height: 38px; padding-inline-end: 46px; color: #454b55; }
+body[data-ember="coal"] .dish-description { color: #454b55; font-weight: 700; }
+body[data-ember="coal"] #details .dish-photo img {
+  width: min(100%, 42dvh);
+  height: auto;
+  max-height: none;
+  margin-inline: auto;
+  border-radius: 16px;
+  background: transparent;
+}
+body[data-ember="coal"] .share-toggle {
+  background: #454b55;
+  border-color: #454b55;
+  border-radius: 11px;
+  color: #fff9ef;
+}
+body[data-ember="coal"] .share-toggle:hover { background: #363c46; }
+body[data-ember="coal"] .share-preview:not([hidden]) { border-radius: 14px; }
+
+body[data-ember="coal"] #details .dish-delivery,
+body[data-ember="coal"] #details .menu-address,
+body[data-ember="coal"] .delivery .menu-address,
+body[data-ember="coal"] .share-actions button,
+body[data-ember="coal"] .share-actions a { color: #454b55; }
+body[data-ember="coal"] #details .delivery-icon { background-color: #454b55; }
+body[data-ember="coal"] #details .address-pin,
+body[data-ember="coal"] .delivery .address-pin { color: #454b55; }
+body[data-ember="coal"] .share-actions :is(button, a):not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 12px;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
+body[data-ember="coal"] .languages button[aria-pressed="true"] { color: #454b55; font-weight: 700; }
+
+body[data-ember="coal"] .menu-address .address-pin::before { border-width: 2px; }
+body[data-ember="coal"] .menu-address .address-pin::after { border-width: 1.5px; }
