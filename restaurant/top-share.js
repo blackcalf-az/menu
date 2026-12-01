@@ -46,7 +46,9 @@
       canvas.height = image.naturalHeight;
       canvas.getContext('2d').drawImage(image, 0, 0);
       canvas.toBlob((blob) => {
-        if (blob) imageFile = new File([blob], 'black-calf-menu.jpg', { type: blob.type });
+        if (!blob) return;
+        imageFile = new File([blob], 'black-calf-menu.jpg', { type: blob.type });
+        if (dialog.open) updateSendAvailability();
       }, 'image/jpeg', .9);
     });
   }
@@ -58,6 +60,10 @@
     return link.href;
   }
 
+  function updateSendAvailability() {
+    send.hidden = !(navigator.share && imageFile && navigator.canShare?.({ files: [imageFile] }));
+  }
+
   menuShare.addEventListener('click', () => {
     if (dialog.open) return;
     pageScroll = window.scrollY;
@@ -65,7 +71,7 @@
     document.body.classList.add('dialog-open');
     menuShareStatus.hidden = true;
     menuShareUrl.hidden = true;
-    send.hidden = !navigator.share;
+    updateSendAvailability();
     dialog.showModal();
   });
 
@@ -77,21 +83,11 @@
   });
 
   send.addEventListener('click', async () => {
-    const url = shareLink();
-    if (navigator.share) {
-      const imageShare = { title: 'Black Calf', text: url, files: imageFile ? [imageFile] : [] };
-      const data = imageFile && navigator.canShare?.(imageShare)
-        ? imageShare
-        : { title: 'Black Calf', url };
-      try {
-        await navigator.share(data);
-        return;
-      } catch (error) {
-        if (error.name === 'AbortError') return;
-      }
+    try {
+      await navigator.share({ files: [imageFile] });
+    } catch (error) {
+      if (error.name !== 'AbortError') save.focus();
     }
-
-    copyLink.click();
   });
 
   copyLink.addEventListener('click', async () => {

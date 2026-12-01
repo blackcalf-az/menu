@@ -172,8 +172,13 @@ function setCurrent(entry) {
 
   const strip = nav.getBoundingClientRect();
   const chip = entry.link.getBoundingClientRect();
-  if (chip.right > strip.right) nav.scrollLeft += chip.right - strip.right + 8;
-  if (chip.left < strip.left) nav.scrollLeft -= strip.left - chip.left + 8;
+  let offset = 0;
+  if (chip.right > strip.right) offset = chip.right - strip.right + 8;
+  if (chip.left < strip.left) offset = chip.left - strip.left - 8;
+  if (offset) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    nav.scrollTo({ left: nav.scrollLeft + offset, behavior: reduceMotion ? 'instant' : 'smooth' });
+  }
 }
 
 let categoryJump = false;

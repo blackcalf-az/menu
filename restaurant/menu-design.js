@@ -7,9 +7,25 @@ function updateCategoryEdge() {
 }
 
 categoryStrip.addEventListener('scroll', updateCategoryEdge, { passive: true });
-new ResizeObserver(updateCategoryEdge).observe(categoryStrip);
-new MutationObserver(updateCategoryEdge).observe(categoryStrip, { childList: true, subtree: true });
-updateCategoryEdge();
+function updateCategoryPill() {
+  const current = categoryStrip.querySelector('[aria-current="location"]');
+  if (!current) return;
+  categoryStrip.style.setProperty('--pill-left', `${current.offsetLeft}px`);
+  categoryStrip.style.setProperty('--pill-width', `${current.offsetWidth}px`);
+  categoryStrip.setAttribute('data-slide-ready', '');
+  updateCategoryEdge();
+}
+
+const pillResize = new ResizeObserver(updateCategoryPill);
+pillResize.observe(categoryStrip);
+for (const link of categoryStrip.querySelectorAll('.category')) pillResize.observe(link);
+new MutationObserver(updateCategoryPill).observe(categoryStrip, {
+  attributes: true,
+  attributeFilter: ['aria-current'],
+  childList: true,
+  subtree: true,
+});
+updateCategoryPill();
 
 const menuDialog = document.querySelector('#details');
 const menuShare = menuDialog.querySelector('#dish-sharing');
