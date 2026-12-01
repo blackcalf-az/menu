@@ -15,15 +15,20 @@
 <script defer src="restaurant/share-card.js?v=11"></script>
 <script defer src="restaurant/embers.js?v=8"></script>
 <script defer src="restaurant/logo-motion.js?v=2"></script>
+<link rel="stylesheet" href="restaurant/menu-design.css?v=1">
+<script defer src="restaurant/menu-design.js?v=1"></script>
 </head>
 <body data-ember="coal">
+
 <main>
-  <nav class="languages" aria-label="Dil">
-    <button type="button" data-lang="az" lang="az" aria-label="Azərbaycanca" aria-pressed="true">AZ</button>
-    <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
-    <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
-    <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button>
-  </nav>
+  <div class="language-placement">
+    <nav id="language-options" class="languages" aria-label="Dil">
+      <button type="button" data-lang="az" lang="az" aria-label="Azərbaycanca" aria-pressed="true">AZ</button>
+      <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button>
+    </nav>
+  </div>
   <header class="hero">
     <div class="hero-copy">
       <span class="brand-motion-anchor"><span class="brand-medallion"><img class="brand-logo" src="restaurant/brand-bull.png" width="360" height="360" alt=""></span></span>
@@ -36,30 +41,44 @@
     <div class="menu-heading">
       <h2 id="menu-title">Menyu</h2>
     </div>
-    <nav class="categories" aria-label="Menyu bölmələri"></nav>
+    <div class="category-dock">
+      <nav class="categories" aria-label="Menyu bölmələri"></nav>
+    </div>
     <div class="sections"></div>
   </section>
   <footer class="delivery">
     <h2 class="delivery-title"><span class="delivery-icon" aria-hidden="true"></span><span data-delivery-label>Çatdırılma</span></h2>
     <p class="delivery-text">Çatdırılma sifarişi üçün bizə zəng edin.</p>
-    <a href="tel:+994508090114">+994 50 809 01 14</a>
-    <a class="menu-address" href="https://www.google.com/maps/place/Black+Calf+Kabab/@40.3855485,49.8102078,20.82z/data=!4m9!1m2!2m1!1sGeneral+Akim+Abbasov+16,+Yasamal,+Baku,+Azerbaijan!3m5!1s0x40307d443a706ceb:0x3cb405cff73f753e!8m2!3d40.3856075!4d49.8103641!16s%2Fg%2F11z2w_1tx4" target="_blank" rel="noopener noreferrer"><span class="address-pin" aria-hidden="true"></span><span>Yasamal / Akim Abbasov 16</span></a>
+    <div class="delivery-actions">
+      <a class="delivery-phone" href="tel:+994508090114">+994 50 809 01 14</a>
+      <a class="menu-address" href="https://www.google.com/maps/place/Black+Calf+Kabab/@40.3855485,49.8102078,20.82z/data=!4m9!1m2!2m1!1sGeneral+Akim+Abbasov+16,+Yasamal,+Baku,+Azerbaijan!3m5!1s0x40307d443a706ceb:0x3cb405cff73f753e!8m2!3d40.3856075!4d49.8103641!16s%2Fg%2F11z2w_1tx4" target="_blank" rel="noopener noreferrer"><span class="address-pin" aria-hidden="true"></span><span>Yasamal / Akim Abbasov 16</span></a>
+    </div>
   </footer>
 </main>
 <dialog id="details" aria-labelledby="dish-title">
   <div class="dialog-inner">
-    <form method="dialog"><button class="close" aria-label="Bağla" autofocus>×</button></form>
-    <h2 id="dish-title"></h2>
-    <p class="dish-meta"></p>
-    <p class="dish-description"></p>
-    <div class="dish-photo"></div>
-    <ul class="variants"></ul>
-    <a class="dish-delivery" href="tel:+994508090114">
-      <span class="delivery-icon" aria-hidden="true"></span><span data-delivery-label>Çatdırılma</span>
-    </a>
-    <a class="menu-address" href="https://www.google.com/maps/place/Black+Calf+Kabab/@40.3855485,49.8102078,20.82z/data=!4m9!1m2!2m1!1sGeneral+Akim+Abbasov+16,+Yasamal,+Baku,+Azerbaijan!3m5!1s0x40307d443a706ceb:0x3cb405cff73f753e!8m2!3d40.3856075!4d49.8103641!16s%2Fg%2F11z2w_1tx4" target="_blank" rel="noopener noreferrer"><span class="address-pin" aria-hidden="true"></span><span>Yasamal / Akim Abbasov 16</span></a>
-    <button class="share-toggle" type="button" aria-expanded="false" aria-controls="dish-sharing">Paylaş</button>
+    <div class="detail-heading">
+      <h2 id="dish-title"></h2>
+      <form method="dialog"><button class="close" aria-label="Bağla" autofocus>×</button></form>
+    </div>
+    <div class="dish-content">
+      <p class="dish-meta"></p>
+      <p class="dish-description"></p>
+      <div class="dish-photo"></div>
+      <ul class="variants"></ul>
+      <div class="dish-contacts">
+        <a class="dish-delivery" href="tel:+994508090114">
+          <span class="delivery-icon" aria-hidden="true"></span><span data-delivery-label>Çatdırılma</span>
+        </a>
+        <a class="menu-address" href="https://www.google.com/maps/place/Black+Calf+Kabab/@40.3855485,49.8102078,20.82z/data=!4m9!1m2!2m1!1sGeneral+Akim+Abbasov+16,+Yasamal,+Baku,+Azerbaijan!3m5!1s0x40307d443a706ceb:0x3cb405cff73f753e!8m2!3d40.3856075!4d49.8103641!16s%2Fg%2F11z2w_1tx4" target="_blank" rel="noopener noreferrer"><span class="address-pin" aria-hidden="true"></span><span>Yasamal / Akim Abbasov 16</span></a>
+      </div>
+      <button class="share-toggle" type="button" aria-expanded="false" aria-controls="dish-sharing">Paylaş</button>
+    </div>
     <section id="dish-sharing" hidden>
+      <div class="share-heading">
+        <button type="button" class="share-back">Geri</button>
+        <h2 id="share-heading-title">Paylaş</h2>
+      </div>
       <img class="share-preview" alt="" width="720" height="1000" hidden>
       <div class="share-actions">
         <button class="share-native" type="button" hidden></button>
