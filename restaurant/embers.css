@@ -309,8 +309,17 @@ body.dialog-open {
   height: auto;
 }
 [data-ember="coal"] .hero h1 {
-  margin: 8px 0 18px;
+  margin: 8px 0 9px;
   font-size: clamp(2.55rem, 8vw, 5.5rem);
   color: var(--ink);
 }
 #details #dish-title { font-size: clamp(1.55rem, 5vw, 2.15rem); }
+
+.hero-tagline {
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .115em;
+  text-align: center;
+}
