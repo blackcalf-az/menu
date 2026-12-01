@@ -176,12 +176,51 @@ function setCurrent(entry) {
   if (chip.left < strip.left) nav.scrollLeft -= strip.left - chip.left + 8;
 }
 
-for (const entry of sections) entry.link.addEventListener('click', () => setCurrent(entry));
+let categoryJump = false;
+let categoryJumpTimer;
+
+function stopCategoryJump() {
+  window.clearTimeout(categoryJumpTimer);
+  categoryJump = false;
+}
+
+function waitForCategoryScroll() {
+  window.clearTimeout(categoryJumpTimer);
+  categoryJumpTimer = window.setTimeout(stopCategoryJump, 180);
+}
+
+for (const entry of sections) {
+  entry.link.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    categoryJump = true;
+    setCurrent(entry);
+    waitForCategoryScroll();
+  });
+}
 setCurrent(sections[0]);
+
+window.addEventListener('scroll', () => {
+  if (categoryJump) waitForCategoryScroll();
+}, { passive: true });
+
+function resumeManualScroll() {
+  if (!categoryJump) return;
+  stopCategoryJump();
+  syncSection();
+}
+
+window.addEventListener('wheel', (event) => {
+  if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) resumeManualScroll();
+}, { passive: true });
+window.addEventListener('touchmove', resumeManualScroll, { passive: true });
+window.addEventListener('keydown', (event) => {
+  if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) resumeManualScroll();
+});
 
 const end = document.querySelector('footer');
 let endVisible = false;
 function syncSection() {
+  if (categoryJump) return;
   const boundary = 78;
   const reached = sections.filter(({ section }) => section.getBoundingClientRect().top <= boundary);
   const active = endVisible && window.scrollY > 32 ? sections.at(-1) : reached.at(-1);
