@@ -115,7 +115,7 @@ const sections = menu.map((category) => {
     const name = textElement('span', '', 'item-name');
     const amount = textElement('span', '', 'price');
     button.append(name, amount, plus, thumbnail);
-    const key = dish.previewImage?.split('/').at(-1).replace('.jpg', '') ?? 'burger-chicken-combo';
+    const key = dish.shareKey ?? dish.previewImage?.split('/').at(-1).replace('.jpg', '');
     button.addEventListener('click', () => openDish(dish, key));
     list.append(button);
     return { dish, key, button, name, amount };
