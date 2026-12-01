@@ -10,26 +10,26 @@ async function loadShareImage(src) {
   }
 }
 
-async function drawShareCard({ name, amount, photo, phone, delivery }) {
+async function drawShareCard({ name, amount, photo, phone, address, delivery }) {
   const [logo, dish] = await Promise.all([
     loadShareImage('restaurant/brand.png'),
     loadShareImage(photo),
   ]);
   const canvas = document.createElement('canvas');
   canvas.width = 720;
-  canvas.height = 960;
+  canvas.height = 1000;
   const context = canvas.getContext('2d');
   const gold = '#ffae72';
   const cream = '#fff5e9';
 
-  const background = context.createLinearGradient(0, 0, 720, 960);
+  const background = context.createLinearGradient(0, 0, 720, 1000);
   background.addColorStop(0, '#45291b');
   background.addColorStop(.68, '#171310');
   context.fillStyle = background;
-  context.fillRect(0, 0, 720, 960);
+  context.fillRect(0, 0, 720, 1000);
   context.strokeStyle = '#8a593c';
   context.lineWidth = 2;
-  context.strokeRect(22, 22, 676, 916);
+  context.strokeRect(22, 22, 676, 956);
 
   const write = (text, y, size, color = cream) => {
     context.font = `700 ${size}px system-ui, sans-serif`;
@@ -108,6 +108,27 @@ async function drawShareCard({ name, amount, photo, phone, delivery }) {
   context.textAlign = 'left';
   context.fillText(delivery, truckX + 38, 858);
   write(phone, 903, 36);
+
+  context.font = '700 25px system-ui, sans-serif';
+  const addressWidth = context.measureText(address).width;
+  const pinX = 360 - addressWidth / 2 - 10;
+  context.save();
+  context.translate(pinX, 936);
+  context.strokeStyle = gold;
+  context.lineWidth = 2;
+  context.beginPath();
+  context.moveTo(0, 12);
+  context.bezierCurveTo(-3, 8, -9, 2, -9, -3);
+  context.arc(0, -3, 9, Math.PI, 0);
+  context.bezierCurveTo(9, 2, 3, 8, 0, 12);
+  context.stroke();
+  context.beginPath();
+  context.arc(0, -3, 2.5, 0, Math.PI * 2);
+  context.stroke();
+  context.restore();
+  context.textAlign = 'left';
+  context.fillStyle = cream;
+  context.fillText(address, pinX + 20, 945);
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Image unavailable')), 'image/jpeg', .88);
   });

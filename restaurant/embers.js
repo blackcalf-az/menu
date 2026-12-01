@@ -9,6 +9,7 @@ const shareCopy = sharing.querySelector('.share-copy');
 const shareDownload = sharing.querySelector('.share-download');
 const shareStatus = sharing.querySelector('.share-status');
 const phone = '+994 50 809 01 14';
+const address = document.querySelector('footer .menu-address').textContent.trim();
 const directory = document.querySelector('.sections');
 const labels = {
   az: { title: 'Menyu', open: 'Menyuya bax', close: 'Bağla', language: 'Dil', categories: 'Menyu bölmələri', wrap: 'Dürüm', kebab: 'Kabab', photo: 'Dürüm Lülə' },
@@ -239,7 +240,7 @@ shareToggle.addEventListener('click', async () => {
   try {
     const { name } = localizedDish(dish);
     const photo = dish.previewImage ? 'restaurant/' + dish.previewImage.replace('restaurant-photos/', 'restaurant-details/') : '';
-    const blob = await drawShareCard({ name, amount: price(dish.price), photo, phone, delivery: copy.delivery });
+    const blob = await drawShareCard({ name, amount: price(dish.price), photo, phone, address, delivery: copy.delivery });
     if (version !== shareVersion) return;
     shareFile = new File([blob], `black-calf-${activeDish.key}.jpg`, { type: blob.type });
     shareObjectUrl = URL.createObjectURL(blob);
@@ -259,7 +260,8 @@ shareNative.addEventListener('click', async () => {
   const data = {
     title: `Black Calf · ${name}`,
     text: `${name} · ${price(activeDish.dish.price)}
-${contactCopy[language].delivery} · ${phone}`,
+${contactCopy[language].delivery} · ${phone}
+${address}`,
     url: dishUrl(),
   };
   if (navigator.canShare?.({ files: [shareFile] })) data.files = [shareFile];

@@ -267,3 +267,40 @@ body.dialog-open {
   border-left: 0;
   border-radius: 0 5px 2px 0;
 }
+
+.menu-address {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.address-pin {
+  position: relative;
+  flex: 0 0 24px;
+  height: 24px;
+  color: var(--accent);
+}
+.address-pin::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+}
+.address-pin::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 9px;
+  width: 4px;
+  height: 4px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
