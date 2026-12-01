@@ -1,12 +1,11 @@
 # Black Calf — QR menu
 
 QR menu for **Black Calf** (dürüm & kebab) on GitHub Pages. Static site, no build step, no frameworks,
-no trackers, no third-party requests. Everything on the page comes from **`menu.json`**.
+no trackers, no third-party requests. The current restaurant menu comes from **`restaurant/menu.js`**.
 
-**Live:** https://jamiljabiyev.github.io/black-calf-menu/ · **QR cards:** https://jamiljabiyev.github.io/black-calf-menu/qr.html
+**Live:** https://blackcalf-az.github.io/menu/ · **QR cards:** https://blackcalf-az.github.io/menu/qr.html
 
-> Current content is a **DEMO** (`"is_demo": true`): prices, weights and ingredients are placeholders.
-> Set `"is_demo": false` when the real menu is ready and the DEMO strip disappears.
+The live site uses the Ember design and restaurant prices. The technical notes below describe the legacy v2 files kept in this repository.
 
 ## Structure
 
@@ -24,7 +23,7 @@ tools/fetch_fonts.py  rebuilds the font subsets
 tools/bump_version.py sets one release version in sw.js and every ?v= (check.py verifies they match)
 ```
 
-## Update the menu
+## Legacy v2 maintenance
 
 1. Edit `menu.json` (prices, names, descriptions, tags, allergens). Interface strings live in `ui`.
 2. Run `python3 tools/check.py`. It fails on invalid JSON, a set whose "separately"/savings do not match
