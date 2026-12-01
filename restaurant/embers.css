@@ -177,7 +177,6 @@ footer a { text-underline-offset: 3px; }
   width: clamp(65px, 14vw, 106px);
   height: auto;
 }
-html[lang="ru"] h1 { font-family: Onest, system-ui, sans-serif; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -220,3 +219,51 @@ body.dialog-open {
 .share-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .share-actions a { text-decoration: none; }
 .share-status { margin-top: 8px; overflow-wrap: anywhere; color: var(--muted); }
+
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  text-transform: none;
+}
+:is(.menu-heading h2, .menu-section h3, #dish-title, .delivery-title) {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+.delivery-title, .dish-delivery { display: flex; align-items: center; gap: 9px; }
+.dish-delivery {
+  width: fit-content;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+.delivery-icon {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 24px;
+  height: 19px;
+  color: var(--accent);
+  background:
+    radial-gradient(circle at 6px 15px, var(--bg) 1px, currentColor 1.5px 2.7px, transparent 3px),
+    radial-gradient(circle at 18px 15px, var(--bg) 1px, currentColor 1.5px 2.7px, transparent 3px);
+}
+.delivery-icon::before, .delivery-icon::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 1px;
+  width: 14px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+.delivery-icon::after {
+  top: 6px;
+  left: 14px;
+  width: 8px;
+  height: 7px;
+  border-left: 0;
+  border-radius: 0 5px 2px 0;
+}

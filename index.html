@@ -7,10 +7,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Black Calf · Menyu</title>
 <link rel="stylesheet" href="restaurant/style.css">
-<link rel="stylesheet" href="restaurant/embers.css?v=3">
+<link rel="stylesheet" href="restaurant/playfair.css?v=1">
+<link rel="stylesheet" href="restaurant/embers.css?v=4">
 <script defer src="restaurant/menu.js?v=2"></script>
-<script defer src="restaurant/share-card.js?v=1"></script>
-<script defer src="restaurant/embers.js?v=3"></script>
+<script defer src="restaurant/share-card.js?v=2"></script>
+<script defer src="restaurant/embers.js?v=4"></script>
 </head>
 <body data-ember="coal">
 <main>
@@ -36,7 +37,7 @@
     <div class="sections"></div>
   </section>
   <footer class="delivery">
-    <h2 class="delivery-title">Çatdırılma</h2>
+    <h2 class="delivery-title"><span class="delivery-icon" aria-hidden="true"></span><span data-delivery-label>Çatdırılma</span></h2>
     <p class="delivery-text">Çatdırılma sifarişi üçün bizə zəng edin.</p>
     <a href="tel:+994508090114">+994 50 809 01 14</a>
   </footer>
@@ -49,6 +50,9 @@
     <p class="dish-description"></p>
     <div class="dish-photo"></div>
     <ul class="variants"></ul>
+    <a class="dish-delivery" href="tel:+994508090114">
+      <span class="delivery-icon" aria-hidden="true"></span><span data-delivery-label>Çatdırılma</span>
+    </a>
     <button class="share-toggle" type="button" aria-expanded="false" aria-controls="dish-sharing">Paylaş</button>
     <section id="dish-sharing" hidden>
       <img class="share-preview" alt="" width="720" height="960" hidden>

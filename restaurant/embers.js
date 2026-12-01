@@ -141,7 +141,7 @@ function setLanguage(value) {
   document.querySelector('#menu-title').textContent = copy.title;
   detail.querySelector('.close').setAttribute('aria-label', copy.close);
   const contact = contactCopy[language];
-  document.querySelector('.delivery-title').textContent = contact.delivery;
+  for (const label of document.querySelectorAll('[data-delivery-label]')) label.textContent = contact.delivery;
   document.querySelector('.delivery-text').textContent = contact.call;
   shareToggle.textContent = contact.share;
   shareNative.textContent = contact.send;

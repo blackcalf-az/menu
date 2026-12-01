@@ -81,7 +81,32 @@ async function drawShareCard({ name, amount, photo, phone, delivery }) {
   context.moveTo(72, 817);
   context.lineTo(648, 817);
   context.stroke();
-  write(delivery, 858, 27, gold);
+  context.font = '700 27px system-ui, sans-serif';
+  const labelWidth = context.measureText(delivery).width;
+  const truckX = 360 - labelWidth / 2 - 19;
+  context.save();
+  context.translate(truckX, 840);
+  context.strokeStyle = gold;
+  context.lineWidth = 2;
+  context.lineJoin = 'round';
+  context.beginPath();
+  context.rect(0, 0, 17, 13);
+  context.moveTo(17, 4);
+  context.lineTo(23, 4);
+  context.lineTo(27, 8);
+  context.lineTo(27, 13);
+  context.lineTo(17, 13);
+  context.stroke();
+  for (const x of [6, 22]) {
+    context.beginPath();
+    context.arc(x, 15, 2.8, 0, 2 * Math.PI);
+    context.stroke();
+  }
+  context.restore();
+  context.font = '700 27px system-ui, sans-serif';
+  context.fillStyle = gold;
+  context.textAlign = 'left';
+  context.fillText(delivery, truckX + 38, 858);
   write(phone, 903, 36);
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Image unavailable')), 'image/jpeg', .88);
