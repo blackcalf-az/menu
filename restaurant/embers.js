@@ -12,10 +12,10 @@ const phone = '+994 50 809 01 14';
 const address = document.querySelector('footer .menu-address').textContent.trim();
 const directory = document.querySelector('.sections');
 const labels = {
-  az: { title: 'Menyu', open: 'Menyuya bax', close: 'Bağla', language: 'Dil', categories: 'Menyu bölmələri', wrap: 'Dürüm', kebab: 'Kabab', photo: 'Dürüm Lülə' },
-  ru: { title: 'Меню', open: 'Смотреть меню', close: 'Закрыть', language: 'Язык', categories: 'Разделы меню', wrap: 'Дюрюм', kebab: 'Кебаб', photo: 'Дюрюм с люля' },
-  en: { title: 'Menu', open: 'View menu', close: 'Close', language: 'Language', categories: 'Menu sections', wrap: 'Dürüm', kebab: 'Kebab', photo: 'Lula kebab dürüm' },
-  tr: { title: 'Menü', open: 'Menüyü aç', close: 'Kapat', language: 'Dil', categories: 'Menü bölümleri', wrap: 'Dürüm', kebab: 'Kebap', photo: 'Lüle kebap dürüm' },
+  az: { title: 'Menyu', open: 'Menyuya bax', close: 'Bağla', language: 'Dil', categories: 'Menyu bölmələri' },
+  ru: { title: 'Меню', open: 'Смотреть меню', close: 'Закрыть', language: 'Язык', categories: 'Разделы меню' },
+  en: { title: 'Menu', open: 'View menu', close: 'Close', language: 'Language', categories: 'Menu sections' },
+  tr: { title: 'Menü', open: 'Menüyü aç', close: 'Kapat', language: 'Dil', categories: 'Menü bölümleri' },
 };
 const contactCopy = {
   az: { delivery: 'Çatdırılma', call: 'Çatdırılma sifarişi üçün bizə zəng edin.', share: 'Paylaş', send: 'Göndər', copy: 'Linki kopyala', save: 'Şəkli saxla', copied: 'Link kopyalandı.', preparing: 'Şəkil hazırlanır…', unavailable: 'Şəkil hazır olmadı. Linki paylaşa bilərsiniz.' },
@@ -135,10 +135,7 @@ function setLanguage(value) {
   const copy = labels[language];
   document.documentElement.lang = language;
   document.title = `Black Calf · ${copy.title}`;
-  document.querySelector('.hero-wrap').textContent = copy.wrap;
-  document.querySelector('.hero-kebab').textContent = copy.kebab;
   document.querySelector('.hero-link').textContent = copy.open;
-  document.querySelector('.hero-photo').setAttribute('aria-label', copy.photo);
   document.querySelector('#menu-title').textContent = copy.title;
   detail.querySelector('.close').setAttribute('aria-label', copy.close);
   const contact = contactCopy[language];

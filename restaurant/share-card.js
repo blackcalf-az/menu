@@ -12,7 +12,7 @@ async function loadShareImage(src) {
 
 async function drawShareCard({ name, amount, photo, phone, address, delivery }) {
   const [logo, dish, moped] = await Promise.all([
-    loadShareImage('restaurant/brand.png'),
+    loadShareImage('restaurant/brand-bull.png'),
     loadShareImage(photo),
     loadShareImage('restaurant/delivery-moped.svg'),
   ]);
@@ -39,9 +39,15 @@ async function drawShareCard({ name, amount, photo, phone, address, delivery }) 
     context.fillText(text, 360, y, 598);
   };
   if (logo) {
-    context.drawImage(logo, 296, 37, 128, 128 * logo.naturalHeight / logo.naturalWidth);
+    const width = 136;
+    const height = width * logo.naturalHeight / logo.naturalWidth;
+    context.drawImage(logo, 68, 100 - height / 2, width, height);
+    context.font = '700 64px Georgia, serif';
+    context.fillStyle = gold;
+    context.textAlign = 'left';
+    context.fillText('BLACK CALF', 228, 122, 400);
   } else {
-    write('BLACK CALF', 114, 42, gold);
+    write('BLACK CALF', 122, 64, gold);
   }
 
   if (dish) {
@@ -63,26 +69,26 @@ async function drawShareCard({ name, amount, photo, phone, address, delivery }) 
     if (logo) context.drawImage(logo, 220, 260, 280, 280 * logo.naturalHeight / logo.naturalWidth);
   }
 
-  let line = '';
-  let y = 669;
-  context.font = '700 42px system-ui, sans-serif';
-  for (const word of name.split(' ')) {
-    const next = line ? `${line} ${word}` : word;
-    if (line && context.measureText(next).width > 590) {
-      write(line, y, 42);
-      y += 47;
-      line = word;
-    } else {
-      line = next;
-    }
+  context.font = '700 52px system-ui, sans-serif';
+  const words = name.split(' ');
+  if (context.measureText(name).width > 590 && words.length > 1) {
+    const candidates = words.slice(1).map((_, index) => {
+      const split = index + 1;
+      const lines = [words.slice(0, split).join(' '), words.slice(split).join(' ')];
+      return { lines, width: Math.max(...lines.map((line) => context.measureText(line).width)) };
+    });
+    const [first, second] = candidates.reduce((best, next) => next.width < best.width ? next : best).lines;
+    write(first, 665, 52);
+    write(second, 718, 52);
+  } else {
+    write(name, 691, 52);
   }
-  write(line, y, 42);
-  write(amount, y + 60, 48, gold);
+  write(amount, 783, 56, gold);
   context.beginPath();
   context.moveTo(72, 817);
   context.lineTo(648, 817);
   context.stroke();
-  context.font = '700 27px system-ui, sans-serif';
+  context.font = '700 32px system-ui, sans-serif';
   const labelWidth = context.measureText(delivery).width;
   const iconSpace = moped ? 38 : 0;
   const deliveryX = 360 - (labelWidth + iconSpace) / 2;
@@ -90,9 +96,9 @@ async function drawShareCard({ name, amount, photo, phone, address, delivery }) 
   context.fillStyle = gold;
   context.textAlign = 'left';
   context.fillText(delivery, deliveryX + iconSpace, 858);
-  write(phone, 903, 36);
+  write(phone, 908, 43);
 
-  context.font = '700 25px system-ui, sans-serif';
+  context.font = '700 32px system-ui, sans-serif';
   const addressWidth = context.measureText(address).width;
   const pinX = 360 - addressWidth / 2 - 10;
   context.save();
@@ -111,7 +117,7 @@ async function drawShareCard({ name, amount, photo, phone, address, delivery }) 
   context.restore();
   context.textAlign = 'left';
   context.fillStyle = cream;
-  context.fillText(address, pinX + 20, 945);
+  context.fillText(address, pinX + 20, 951);
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Image unavailable')), 'image/jpeg', .88);
   });

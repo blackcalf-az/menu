@@ -291,3 +291,26 @@ body.dialog-open {
 }
 
 .menu-address:hover, .menu-address:focus-visible { border-color: var(--accent); }
+
+[data-ember="coal"] .hero {
+  min-height: 0;
+  display: block;
+  background: radial-gradient(ellipse at 50% 0%, #39271b 0%, var(--surface) 68%);
+}
+[data-ember="coal"] .hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(20px, 4vw, 40px) 16px clamp(23px, 4vw, 42px);
+  text-align: center;
+}
+[data-ember="coal"] .brand-logo {
+  width: clamp(95px, 24vw, 145px);
+  height: auto;
+}
+[data-ember="coal"] .hero h1 {
+  margin: 8px 0 18px;
+  font-size: clamp(2.55rem, 8vw, 5.5rem);
+  color: var(--ink);
+}
+#details #dish-title { font-size: clamp(1.55rem, 5vw, 2.15rem); }
