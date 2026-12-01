@@ -246,8 +246,15 @@ body.dialog-open {
   background: center / contain no-repeat url(delivery-moped.svg);
 }
 
-.menu-address {
+.delivery .menu-address, #details .menu-address {
   display: flex;
+  width: fit-content;
+  min-height: 44px;
+  padding: 6px 12px 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  text-decoration: none;
   align-items: center;
   gap: 10px;
   margin: 5px 0 0;
@@ -282,3 +289,5 @@ body.dialog-open {
   border: 1px solid currentColor;
   border-radius: 50%;
 }
+
+.menu-address:hover, .menu-address:focus-visible { border-color: var(--accent); }
