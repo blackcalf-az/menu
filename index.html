@@ -29,15 +29,15 @@
 <script defer src="restaurant/share-card.js?v=11"></script>
 <script defer src="restaurant/embers.js?v=9"></script>
 <script defer src="restaurant/logo-motion.js?v=2"></script>
-<link rel="stylesheet" href="restaurant/menu-design.css?v=4">
+<link rel="stylesheet" href="restaurant/menu-design.css?v=5">
 <script defer src="restaurant/menu-design.js?v=1"></script>
-<script defer src="restaurant/top-share.js?v=3"></script>
+<script defer src="restaurant/top-share.js?v=4"></script>
 </head>
 <body data-ember="coal">
 
 <main>
   <div class="language-placement">
-    <button type="button" class="menu-share" aria-label="Menyunu paylaş">
+    <button type="button" class="menu-share" aria-haspopup="dialog" aria-controls="menu-share-dialog" aria-label="Menyunu paylaş">
       <span class="share-symbol" aria-hidden="true"><span></span></span>
     </button>
     <nav id="language-options" class="languages" aria-label="Dil">
@@ -47,8 +47,6 @@
       <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button>
     </nav>
   </div>
-  <p class="menu-share-status" role="status" hidden></p>
-  <input class="menu-share-url" type="url" readonly aria-label="Menyu linki" hidden>
   <header class="hero">
     <div class="hero-copy">
       <span class="brand-motion-anchor"><span class="brand-medallion"><img class="brand-logo" src="restaurant/brand-bull.png" width="360" height="360" alt=""></span></span>
@@ -107,6 +105,22 @@
       </div>
       <p class="share-status" role="status"></p>
     </section>
+  </div>
+</dialog>
+<dialog id="menu-share-dialog" aria-labelledby="menu-share-heading">
+  <div class="dialog-inner">
+    <div class="menu-share-heading">
+      <h2 id="menu-share-heading">Menyunu paylaş</h2>
+      <form method="dialog"><button class="close" type="submit" aria-label="Bağla" autofocus>×</button></form>
+    </div>
+    <img class="menu-share-art" src="restaurant/menu-share-silk.jpg" width="800" height="560" alt="Black Calf">
+    <div class="share-actions">
+      <button type="button" class="menu-share-send" hidden>Göndər</button>
+      <button type="button" class="menu-share-copy">Linki kopyala</button>
+      <a href="restaurant/menu-share-silk.jpg" download="black-calf-menu.jpg" class="menu-share-save">Şəkli saxla</a>
+    </div>
+    <p class="menu-share-status" role="status" hidden></p>
+    <input class="menu-share-url" type="url" readonly aria-label="Menyu linki" hidden>
   </div>
 </dialog>
 </body>

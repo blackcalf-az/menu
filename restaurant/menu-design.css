@@ -331,3 +331,42 @@ body[data-ember="coal"] footer.delivery {
   padding-top: 14px;
   border-top: 1px solid #707784;
 }
+
+
+#menu-share-dialog {
+  margin: auto;
+  max-height: calc(100dvh - 28px);
+  overscroll-behavior: contain;
+  background: var(--surface);
+  color: #454b55;
+}
+.menu-share-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.menu-share-heading h2 { font: 700 clamp(1.35rem, 6vw, 1.9rem) 'Playfair Display', Georgia, serif; }
+#menu-share-dialog .close {
+  background: linear-gradient(145deg, #535b68, #373e49);
+  border-color: #777f8b;
+  color: #fff4d9;
+}
+.menu-share-art {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  margin: 14px auto;
+  border-radius: 14px;
+}
+#menu-share-dialog .share-actions { justify-content: center; }
+#menu-share-dialog .share-actions :is(button, a):not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
+#menu-share-dialog .share-actions button.menu-share-send:not([hidden]) {
+  background: #454b55;
+  color: #fff4db;
+}

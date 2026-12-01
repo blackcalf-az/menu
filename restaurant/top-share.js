@@ -2,7 +2,18 @@
   const menuShare = document.querySelector('.menu-share');
   const menuShareStatus = document.querySelector('.menu-share-status');
   const menuShareUrl = document.querySelector('.menu-share-url');
+  const dialog = document.querySelector('#menu-share-dialog');
+  const send = dialog.querySelector('.menu-share-send');
+  const copyLink = dialog.querySelector('.menu-share-copy');
+  const save = dialog.querySelector('.menu-share-save');
   let imageFile;
+  let pageScroll = 0;
+  const dialogLabels = {
+    az: ['Bağla', 'Göndər', 'Linki kopyala', 'Şəkli saxla'],
+    ru: ['Закрыть', 'Отправить', 'Копировать ссылку', 'Сохранить картинку'],
+    en: ['Close', 'Send', 'Copy link', 'Save image'],
+    tr: ['Kapat', 'Gönder', 'Bağlantıyı kopyala', 'Görseli kaydet'],
+  };
 
   const menuShareCopy = {
     az: { title: 'Menyunu paylaş', copied: 'Menyu linki kopyalandı.', url: 'Menyu linki' },
@@ -15,6 +26,12 @@
     const copy = menuShareCopy[document.documentElement.lang] ?? menuShareCopy.az;
     menuShare.setAttribute('aria-label', copy.title);
     menuShareUrl.setAttribute('aria-label', copy.url);
+    const [closeLabel, sendLabel, copyLabel, saveLabel] = dialogLabels[document.documentElement.lang] ?? dialogLabels.az;
+    dialog.querySelector('h2').textContent = copy.title;
+    dialog.querySelector('.close').setAttribute('aria-label', closeLabel);
+    send.textContent = sendLabel;
+    copyLink.textContent = copyLabel;
+    save.textContent = saveLabel;
     menuShareStatus.hidden = true;
     menuShareUrl.hidden = true;
   }
@@ -41,7 +58,25 @@
     return link.href;
   }
 
-  menuShare.addEventListener('click', async () => {
+  menuShare.addEventListener('click', () => {
+    if (dialog.open) return;
+    pageScroll = window.scrollY;
+    document.body.style.top = `-${pageScroll}px`;
+    document.body.classList.add('dialog-open');
+    menuShareStatus.hidden = true;
+    menuShareUrl.hidden = true;
+    send.hidden = !navigator.share;
+    dialog.showModal();
+  });
+
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    document.body.classList.remove('dialog-open');
+    document.body.style.removeProperty('top');
+    window.scrollTo({ top: pageScroll, behavior: 'instant' });
+  });
+
+  send.addEventListener('click', async () => {
     const url = shareLink();
     if (navigator.share) {
       const imageShare = { title: 'Black Calf', text: url, files: imageFile ? [imageFile] : [] };
@@ -56,6 +91,11 @@
       }
     }
 
+    copyLink.click();
+  });
+
+  copyLink.addEventListener('click', async () => {
+    const url = shareLink();
     try {
       await navigator.clipboard.writeText(url);
       menuShareUrl.hidden = true;
