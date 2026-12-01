@@ -371,7 +371,7 @@ body[data-ember="coal"] footer.delivery {
   color: #fff4db;
 }
 
-body[data-ember="coal"] .category-dock .categories[data-slide-ready] { position: relative; }
+body[data-ember="coal"] .category-dock .categories[data-slide-ready] { position: relative; top: auto; }
 .categories[data-slide-ready]::before {
   content: "";
   position: absolute;
