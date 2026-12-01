@@ -11,9 +11,10 @@ async function loadShareImage(src) {
 }
 
 async function drawShareCard({ name, amount, photo, phone, address, delivery }) {
-  const [logo, dish] = await Promise.all([
+  const [logo, dish, moped] = await Promise.all([
     loadShareImage('restaurant/brand.png'),
     loadShareImage(photo),
+    loadShareImage('restaurant/delivery-moped.svg'),
   ]);
   const canvas = document.createElement('canvas');
   canvas.width = 720;
@@ -83,30 +84,12 @@ async function drawShareCard({ name, amount, photo, phone, address, delivery }) 
   context.stroke();
   context.font = '700 27px system-ui, sans-serif';
   const labelWidth = context.measureText(delivery).width;
-  const truckX = 360 - labelWidth / 2 - 19;
-  context.save();
-  context.translate(truckX, 840);
-  context.strokeStyle = gold;
-  context.lineWidth = 2;
-  context.lineJoin = 'round';
-  context.beginPath();
-  context.rect(0, 0, 17, 13);
-  context.moveTo(17, 4);
-  context.lineTo(23, 4);
-  context.lineTo(27, 8);
-  context.lineTo(27, 13);
-  context.lineTo(17, 13);
-  context.stroke();
-  for (const x of [6, 22]) {
-    context.beginPath();
-    context.arc(x, 15, 2.8, 0, 2 * Math.PI);
-    context.stroke();
-  }
-  context.restore();
-  context.font = '700 27px system-ui, sans-serif';
+  const iconSpace = moped ? 38 : 0;
+  const deliveryX = 360 - (labelWidth + iconSpace) / 2;
+  if (moped) context.drawImage(moped, deliveryX, 836, 32, 24);
   context.fillStyle = gold;
   context.textAlign = 'left';
-  context.fillText(delivery, truckX + 38, 858);
+  context.fillText(delivery, deliveryX + iconSpace, 858);
   write(phone, 903, 36);
 
   context.font = '700 25px system-ui, sans-serif';

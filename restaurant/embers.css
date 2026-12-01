@@ -240,32 +240,10 @@ body.dialog-open {
   text-underline-offset: 3px;
 }
 .delivery-icon {
-  position: relative;
   display: inline-block;
-  flex: 0 0 24px;
-  height: 19px;
-  color: var(--accent);
-  background:
-    radial-gradient(circle at 6px 15px, var(--bg) 1px, currentColor 1.5px 2.7px, transparent 3px),
-    radial-gradient(circle at 18px 15px, var(--bg) 1px, currentColor 1.5px 2.7px, transparent 3px);
-}
-.delivery-icon::before, .delivery-icon::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 1px;
-  width: 14px;
-  height: 11px;
-  border: 1.5px solid currentColor;
-  border-radius: 2px;
-}
-.delivery-icon::after {
-  top: 6px;
-  left: 14px;
-  width: 8px;
-  height: 7px;
-  border-left: 0;
-  border-radius: 0 5px 2px 0;
+  flex: 0 0 27px;
+  height: 21px;
+  background: center / contain no-repeat url(delivery-moped.svg);
 }
 
 .menu-address {
