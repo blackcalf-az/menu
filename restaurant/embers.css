@@ -27,7 +27,7 @@ main { max-width: 1020px; }
   text-decoration: none;
 }
 .categories a[aria-current="location"] { color: var(--accent); border-color: var(--accent); }
-.sections { padding-bottom: min(16vh, 120px); }
+.sections { padding-bottom: 14px; }
 .menu-section { padding-top: 20px; }
 .menu-section + .menu-section { padding-top: 32px; }
 .menu-section h3 { font-size: clamp(1.2rem, 3vw, 1.6rem); margin: 0 0 10px; }
