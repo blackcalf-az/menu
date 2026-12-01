@@ -178,3 +178,45 @@ footer a { text-underline-offset: 3px; }
   height: auto;
 }
 html[lang="ru"] h1 { font-family: Onest, system-ui, sans-serif; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+html:has(body.dialog-open) { overflow: hidden; }
+body.dialog-open {
+  position: fixed;
+  inset-inline: 0;
+  width: 100%;
+  overflow: hidden;
+}
+#details {
+  margin: auto;
+  max-height: min(840px, calc(100dvh - 28px));
+  overscroll-behavior: contain;
+}
+#details .dish-photo img { max-height: 42dvh; }
+.delivery { border-top: 1px solid var(--line); padding: 22px 0 4px; letter-spacing: normal; }
+.delivery h2 { color: var(--ink); font-size: 1.45rem; }
+.delivery-text { margin: 6px 0 10px; font-size: 1rem; }
+.delivery a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; font-size: 1rem; }
+.share-toggle, .share-actions button, .share-actions a {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+}
+.share-toggle { width: 100%; margin-top: 14px; font-weight: 700; background: var(--accent); color: var(--on-accent); }
+.share-preview:not([hidden]) {
+  display: block;
+  margin: 12px auto;
+  width: min(100%, 280px);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.share-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.share-actions a { text-decoration: none; }
+.share-status { margin-top: 8px; overflow-wrap: anywhere; color: var(--muted); }

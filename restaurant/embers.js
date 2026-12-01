@@ -1,6 +1,14 @@
 const nav = document.querySelector('.categories');
 const detail = document.querySelector('#details');
 const dishPhoto = detail.querySelector('.dish-photo');
+const shareToggle = detail.querySelector('.share-toggle');
+const sharing = detail.querySelector('#dish-sharing');
+const sharePreview = sharing.querySelector('.share-preview');
+const shareNative = sharing.querySelector('.share-native');
+const shareCopy = sharing.querySelector('.share-copy');
+const shareDownload = sharing.querySelector('.share-download');
+const shareStatus = sharing.querySelector('.share-status');
+const phone = '+994 50 809 01 14';
 const directory = document.querySelector('.sections');
 const labels = {
   az: { title: 'Menyu', open: 'Menyuya bax', close: 'Bağla', language: 'Dil', categories: 'Menyu bölmələri', wrap: 'Dürüm', kebab: 'Kabab', photo: 'Dürüm Lülə' },
@@ -8,6 +16,18 @@ const labels = {
   en: { title: 'Menu', open: 'View menu', close: 'Close', language: 'Language', categories: 'Menu sections', wrap: 'Dürüm', kebab: 'Kebab', photo: 'Lula kebab dürüm' },
   tr: { title: 'Menü', open: 'Menüyü aç', close: 'Kapat', language: 'Dil', categories: 'Menü bölümleri', wrap: 'Dürüm', kebab: 'Kebap', photo: 'Lüle kebap dürüm' },
 };
+const contactCopy = {
+  az: { delivery: 'Çatdırılma', call: 'Çatdırılma sifarişi üçün bizə zəng edin.', share: 'Paylaş', send: 'Göndər', copy: 'Linki kopyala', save: 'Şəkli saxla', copied: 'Link kopyalandı.', preparing: 'Şəkil hazırlanır…', unavailable: 'Şəkil hazır olmadı. Linki paylaşa bilərsiniz.' },
+  ru: { delivery: 'Доставка', call: 'Позвоните нам, чтобы заказать доставку.', share: 'Поделиться', send: 'Отправить', copy: 'Копировать ссылку', save: 'Сохранить картинку', copied: 'Ссылка скопирована.', preparing: 'Готовим картинку…', unavailable: 'Картинка недоступна. Можно поделиться ссылкой.' },
+  en: { delivery: 'Delivery', call: 'Call us to order delivery.', share: 'Share', send: 'Send', copy: 'Copy link', save: 'Save image', copied: 'Link copied.', preparing: 'Preparing image…', unavailable: 'Image unavailable. You can still share the link.' },
+  tr: { delivery: 'Teslimat', call: 'Teslimat siparişi için bizi arayın.', share: 'Paylaş', send: 'Gönder', copy: 'Bağlantıyı kopyala', save: 'Görseli kaydet', copied: 'Bağlantı kopyalandı.', preparing: 'Görsel hazırlanıyor…', unavailable: 'Görsel kullanılamıyor. Bağlantıyı paylaşabilirsiniz.' },
+};
+let activeDish;
+let shareFile;
+let shareObjectUrl;
+let shareVersion = 0;
+let savedScroll = 0;
+
 let language = 'az';
 let format;
 const price = (value) => `${format.format(value)} ₼`;
@@ -22,7 +42,9 @@ const textElement = (tag, content, className = '') => {
   return element;
 };
 
-function openDish(dish) {
+function openDish(dish, key) {
+  activeDish = { dish, key };
+  savedScroll = window.scrollY;
   const localized = localizedDish(dish);
   detail.querySelector('h2').textContent = localized.name;
   detail.querySelector('.dish-meta').textContent = dish.weight
@@ -44,11 +66,20 @@ function openDish(dish) {
   description.hidden = !localized.desc;
   detail.querySelector('.variants').replaceChildren(...dish.variants.map((variant) =>
     textElement('li', `${variant.name} · ${price(variant.price)}`)));
+  document.body.style.top = `-${savedScroll}px`;
+  document.body.classList.add('dialog-open');
   detail.showModal();
+  detail.scrollTop = 0;
 }
 
 detail.addEventListener('close', () => {
-  if (!detail.open) dishPhoto.replaceChildren();
+  if (detail.open) return;
+  document.body.classList.remove('dialog-open');
+  document.body.style.removeProperty('top');
+  window.scrollTo({ top: savedScroll, behavior: 'instant' });
+  dishPhoto.replaceChildren();
+  resetShare();
+  activeDish = undefined;
 });
 
 const sections = menu.map((category) => {
@@ -83,9 +114,10 @@ const sections = menu.map((category) => {
     const name = textElement('span', '', 'item-name');
     const amount = textElement('span', '', 'price');
     button.append(name, amount, plus, thumbnail);
-    button.addEventListener('click', () => openDish(dish));
+    const key = dish.previewImage?.split('/').at(-1).replace('.jpg', '') ?? 'burger-chicken-combo';
+    button.addEventListener('click', () => openDish(dish, key));
     list.append(button);
-    return { dish, name, amount };
+    return { dish, key, button, name, amount };
   });
 
   const link = textElement('a', category.name, 'category');
@@ -108,6 +140,13 @@ function setLanguage(value) {
   document.querySelector('.hero-photo').setAttribute('aria-label', copy.photo);
   document.querySelector('#menu-title').textContent = copy.title;
   detail.querySelector('.close').setAttribute('aria-label', copy.close);
+  const contact = contactCopy[language];
+  document.querySelector('.delivery-title').textContent = contact.delivery;
+  document.querySelector('.delivery-text').textContent = contact.call;
+  shareToggle.textContent = contact.share;
+  shareNative.textContent = contact.send;
+  shareCopy.textContent = contact.copy;
+  shareDownload.textContent = contact.save;
   languageNav.setAttribute('aria-label', copy.language);
   nav.setAttribute('aria-label', copy.categories);
   for (const button of languageButtons) button.setAttribute('aria-pressed', String(button.dataset.lang === language));
@@ -162,3 +201,88 @@ const endObserver = new IntersectionObserver(([entry]) => {
 }, { threshold: 1 });
 endObserver.observe(end);
 
+
+
+function dishUrl() {
+  const url = new URL(location.pathname, location.origin);
+  url.searchParams.set('lang', language);
+  url.searchParams.set('dish', activeDish.key);
+  return url.href;
+}
+
+function resetShare() {
+  shareVersion += 1;
+  sharing.hidden = true;
+  shareToggle.setAttribute('aria-expanded', 'false');
+  shareNative.hidden = true;
+  shareDownload.hidden = true;
+  shareDownload.removeAttribute('href');
+  sharePreview.hidden = true;
+  sharePreview.removeAttribute('src');
+  shareStatus.textContent = '';
+  if (shareObjectUrl) URL.revokeObjectURL(shareObjectUrl);
+  shareObjectUrl = undefined;
+  shareFile = undefined;
+}
+
+shareToggle.addEventListener('click', async () => {
+  if (!sharing.hidden) {
+    resetShare();
+    return;
+  }
+  const version = ++shareVersion;
+  const { dish } = activeDish;
+  const copy = contactCopy[language];
+  sharing.hidden = false;
+  shareToggle.setAttribute('aria-expanded', 'true');
+  shareStatus.textContent = copy.preparing;
+  try {
+    const { name } = localizedDish(dish);
+    const photo = dish.previewImage ? 'restaurant/' + dish.previewImage.replace('restaurant-photos/', 'restaurant-details/') : '';
+    const blob = await drawShareCard({ name, amount: price(dish.price), photo, phone, delivery: copy.delivery });
+    if (version !== shareVersion) return;
+    shareFile = new File([blob], `black-calf-${activeDish.key}.jpg`, { type: blob.type });
+    shareObjectUrl = URL.createObjectURL(blob);
+    sharePreview.src = shareObjectUrl;
+    sharePreview.hidden = false;
+    shareDownload.href = shareObjectUrl;
+    shareDownload.hidden = false;
+    shareNative.hidden = !navigator.share;
+    shareStatus.textContent = '';
+  } catch {
+    if (version === shareVersion) shareStatus.textContent = copy.unavailable;
+  }
+});
+
+shareNative.addEventListener('click', async () => {
+  const name = localizedDish(activeDish.dish).name;
+  const data = {
+    title: `Black Calf · ${name}`,
+    text: `${name} · ${price(activeDish.dish.price)}
+${contactCopy[language].delivery} · ${phone}`,
+    url: dishUrl(),
+  };
+  if (navigator.canShare?.({ files: [shareFile] })) data.files = [shareFile];
+  try {
+    await navigator.share(data);
+  } catch (error) {
+    if (error.name !== 'AbortError' && activeDish) shareStatus.textContent = contactCopy[language].unavailable;
+  }
+});
+
+shareCopy.addEventListener('click', async () => {
+  const url = dishUrl();
+  try {
+    await navigator.clipboard.writeText(url);
+    if (activeDish) shareStatus.textContent = contactCopy[language].copied;
+  } catch {
+    if (activeDish) shareStatus.textContent = url;
+  }
+});
+
+const sharedDish = new URLSearchParams(location.search).get('dish');
+const sharedItem = sections.flatMap((entry) => entry.itemLabels).find((item) => item.key === sharedDish);
+if (sharedItem) {
+  sharedItem.button.scrollIntoView({ block: 'center', behavior: 'instant' });
+  openDish(sharedItem.dish, sharedItem.key);
+}
