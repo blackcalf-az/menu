@@ -29,9 +29,9 @@
 <script defer src="restaurant/share-card.js?v=11"></script>
 <script defer src="restaurant/embers.js?v=10"></script>
 <script defer src="restaurant/logo-motion.js?v=2"></script>
-<link rel="stylesheet" href="restaurant/menu-design.css?v=7">
-<script defer src="restaurant/menu-design.js?v=2"></script>
-<script defer src="restaurant/top-share.js?v=5"></script>
+<link rel="stylesheet" href="restaurant/menu-design.css?v=8">
+<script defer src="restaurant/menu-design.js?v=3"></script>
+<script defer src="restaurant/top-share.js?v=6"></script>
 </head>
 <body data-ember="coal">
 
@@ -94,7 +94,11 @@
     </div>
     <section id="dish-sharing" hidden>
       <div class="share-heading">
-        <button type="button" class="share-back">Geri</button>
+        <button type="button" class="share-back" aria-label="Geri">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5m7-7-7 7 7 7"/>
+          </svg>
+        </button>
         <h2 id="share-heading-title">Paylaş</h2>
       </div>
       <img class="share-preview" alt="" width="720" height="1000" hidden>

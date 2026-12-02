@@ -16,10 +16,10 @@
   };
 
   const menuShareCopy = {
-    az: { title: 'Menyunu paylaş', copied: 'Menyu linki kopyalandı.', url: 'Menyu linki' },
-    ru: { title: 'Поделиться меню', copied: 'Ссылка на меню скопирована.', url: 'Ссылка на меню' },
-    en: { title: 'Share the menu', copied: 'Menu link copied.', url: 'Menu link' },
-    tr: { title: 'Menüyü paylaş', copied: 'Menü bağlantısı kopyalandı.', url: 'Menü bağlantısı' },
+    az: { message: 'Black Calf menyusuna bax', title: 'Menyunu paylaş', copied: 'Menyu linki kopyalandı.', url: 'Menyu linki' },
+    ru: { message: 'Посмотрите меню Black Calf', title: 'Поделиться меню', copied: 'Ссылка на меню скопирована.', url: 'Ссылка на меню' },
+    en: { message: 'Explore the Black Calf menu', title: 'Share the menu', copied: 'Menu link copied.', url: 'Menu link' },
+    tr: { message: 'Black Calf menüsüne göz at', title: 'Menüyü paylaş', copied: 'Menü bağlantısı kopyalandı.', url: 'Menü bağlantısı' },
   };
 
   function refreshMenuShareLabel() {
@@ -48,7 +48,6 @@
       canvas.toBlob((blob) => {
         if (!blob) return;
         imageFile = new File([blob], 'black-calf-menu.jpg', { type: blob.type });
-        if (dialog.open) updateSendAvailability();
       }, 'image/jpeg', .9);
     });
   }
@@ -60,10 +59,6 @@
     return link.href;
   }
 
-  function updateSendAvailability() {
-    send.hidden = !(navigator.share && imageFile && navigator.canShare?.({ files: [imageFile] }));
-  }
-
   menuShare.addEventListener('click', () => {
     if (dialog.open) return;
     pageScroll = window.scrollY;
@@ -71,7 +66,7 @@
     document.body.classList.add('dialog-open');
     menuShareStatus.hidden = true;
     menuShareUrl.hidden = true;
-    updateSendAvailability();
+    send.hidden = !navigator.share;
     dialog.showModal();
   });
 
@@ -83,12 +78,24 @@
   });
 
   send.addEventListener('click', async () => {
+    const copy = menuShareCopy[document.documentElement.lang] ?? menuShareCopy.az;
+    const data = { title: 'Black Calf', text: copy.message, url: shareLink() };
+    const withImage = imageFile ? { ...data, files: [imageFile] } : null;
     try {
-      await navigator.share({ files: [imageFile] });
+      await navigator.share(withImage && navigator.canShare?.(withImage) ? withImage : data);
     } catch (error) {
-      if (error.name !== 'AbortError') save.focus();
+      if (error.name === 'AbortError') return;
+      showShareUrl(data.url);
     }
   });
+
+  function showShareUrl(url) {
+    menuShareStatus.hidden = true;
+    menuShareUrl.value = url;
+    menuShareUrl.hidden = false;
+    menuShareUrl.focus();
+    menuShareUrl.select();
+  }
 
   copyLink.addEventListener('click', async () => {
     const url = shareLink();
@@ -98,11 +105,7 @@
       menuShareStatus.textContent = (menuShareCopy[document.documentElement.lang] ?? menuShareCopy.az).copied;
       menuShareStatus.hidden = false;
     } catch {
-      menuShareStatus.hidden = true;
-      menuShareUrl.value = url;
-      menuShareUrl.hidden = false;
-      menuShareUrl.focus();
-      menuShareUrl.select();
+      showShareUrl(url);
     }
   });
 

@@ -38,7 +38,7 @@ function showSharePanel() {
   menuDialog.toggleAttribute('data-sharing', sharing);
   menuDialog.setAttribute('aria-labelledby', sharing ? 'share-heading-title' : 'dish-title');
   if (sharing) {
-    menuShareBack.textContent = backLabels[document.documentElement.lang];
+    menuShareBack.setAttribute('aria-label', backLabels[document.documentElement.lang]);
     menuShare.querySelector('h2').textContent = menuShareToggle.textContent;
   }
 }

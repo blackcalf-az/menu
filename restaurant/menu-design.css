@@ -170,15 +170,6 @@ body[data-ember="coal"] .delivery .menu-address {
 }
 body[data-ember="coal"] .delivery .menu-address:hover { background: #ffffff12; }
 
-.share-back {
-  min-height: 44px;
-  padding: 5px 9px;
-  border-radius: 9px;
-  border: 1px solid #cfc4af;
-  color: #454b55;
-  background: #fffaf0;
-  font-size: .875rem;
-}
 body[data-ember="coal"] .detail-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -188,7 +179,11 @@ body[data-ember="coal"] .detail-heading {
 }
 body[data-ember="coal"] #dish-title { min-height: 0; padding-inline-end: 0; overflow-wrap: anywhere; }
 body[data-ember="coal"] #details .detail-heading form { position: static; }
-body[data-ember="coal"] #details .close {
+body[data-ember="coal"] #details .close,
+body[data-ember="coal"] #details .share-back {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   padding: 0;
@@ -199,7 +194,8 @@ body[data-ember="coal"] #details .close {
   box-shadow: inset 0 1px #ffffff26;
   line-height: 1;
 }
-body[data-ember="coal"] #details .close:hover { background: #343b46; }
+body[data-ember="coal"] #details .close:hover,
+body[data-ember="coal"] #details .share-back:hover { background: #343b46; }
 body[data-ember="coal"] #details[data-sharing] .detail-heading {
   position: absolute;
   top: 18px;
@@ -213,7 +209,7 @@ body[data-ember="coal"] #details[data-sharing] .detail-heading {
 body[data-ember="coal"] #details .dish-contacts .menu-address { margin: 0; }
 #details[data-sharing] .dish-content { display: none; }
 .share-heading { display: flex; align-items: center; gap: 12px; padding-right: 46px; }
-.share-heading h2 { font: 700 1.55rem 'Playfair Display', Georgia, serif; color: #454b55; }
+.share-heading h2 { margin: 0; font: 700 1.55rem 'Playfair Display', Georgia, serif; color: #454b55; }
 body[data-ember="coal"] #details .share-preview:not([hidden]) { width: min(100%, 300px, 54dvh); }
 body[data-ember="coal"] .share-actions { justify-content: center; }
 body[data-ember="coal"] .share-native:not([hidden]) { background: #454b55; color: #fff4db; border-color: #454b55; }
