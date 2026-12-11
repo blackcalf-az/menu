@@ -1,7 +1,9 @@
 // qr.html: printable QR cards. Uses the vendored qrcode-generator (global `qrcode`, loaded with defer before this module).
 import { html, mount } from './views.js?v=2026-11-25-r13';
 
-const MAX_CARDS = 12;
+const MAX_CARDS = 48;
+const LOGO = 'assets/logo.svg';
+const LOGO_SHARE = 0.22; // logo width as a share of the code; level H tolerates it
 const form = document.querySelector('[data-js="form"]');
 const sheet = document.querySelector('[data-js="sheet"]');
 const baseUrl = location.href.replace(/qr\.html.*$/, '');
@@ -14,7 +16,7 @@ function menuUrl() {
 }
 
 function makeCode(text) {
-  const code = window.qrcode(0, 'M');
+  const code = window.qrcode(0, 'H');
   code.addData(text);
   code.make();
   return code;
@@ -23,13 +25,15 @@ function makeCode(text) {
 /** The library returns SVG markup built only from numbers; the URL is not embedded in it. */
 const svgFor = (code) => code.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
 
-function card(url, svg) {
+/** Instagram glyph, drawn inline so it prints crisp and needs no extra file. */
+const INSTA = html`<svg class="qr-card__insta-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>`;
+
+function card(svg) {
   return html`<article class="qr-card">
-    <div class="qr-card__brand"><img src="assets/logo.svg" alt="" width="42" height="42">BLACK CALF</div>
-    <div class="qr-card__code">${svg}</div>
-    <div><p class="qr-card__scan">Menyu · Меню · Menu</p>
-      <p class="qr-card__langs">Kameranı QR-a tut · Наведи камеру · Scan with your camera</p></div>
-    <p class="qr-card__url">${url}</p>
+    <div class="qr-card__brand"><img src="${LOGO}" alt="" width="42" height="42">BLACK CALF</div>
+    <div class="qr-card__code">${svg}<img class="qr-card__logo" src="${LOGO}" alt=""></div>
+    <p class="qr-card__scan">Menu</p>
+    <p class="qr-card__insta">${INSTA}<span>blackcalf.az</span></p>
   </article>`;
 }
 
@@ -37,7 +41,7 @@ function draw() {
   const url = menuUrl();
   const count = Math.max(1, Math.min(MAX_CARDS, Number(form.count.value) || 1));
   const markup = trusted(svgFor(makeCode(url)));
-  mount(sheet, html`${Array.from({ length: count }, () => card(url, markup))}`);
+  mount(sheet, html`${Array.from({ length: count }, () => card(markup))}`);
 }
 
 /** Wraps library output as already-safe markup via the template (it contains no user text). */
@@ -45,6 +49,23 @@ function trusted(markup) {
   const strings = [markup];
   strings.raw = [markup];
   return html(strings);
+}
+
+let logoText = '';
+fetch(LOGO).then((r) => r.text()).then((text) => { logoText = text; }).catch(() => {});
+
+/** Standalone SVG for download: the code plus the logo on a white pad in the centre. */
+function svgWithLogo(code) {
+  const size = code.getModuleCount() * 8;
+  const svg = svgFor(code);
+  if (!logoText) return svg;
+  const box = size * LOGO_SHARE;
+  const pad = box * 0.14;
+  const at = (size - box) / 2;
+  const data = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(logoText)))}`;
+  const overlay = `<rect x="${at - pad}" y="${at - pad}" width="${box + pad * 2}" height="${box + pad * 2}" rx="${pad * 1.5}" fill="#fff"/>`
+    + `<image href="${data}" x="${at}" y="${at}" width="${box}" height="${box}"/>`;
+  return svg.replace(/<\/svg>\s*$/, `${overlay}</svg>`);
 }
 
 function download(name, blob) {
@@ -69,7 +90,20 @@ function downloadPng() {
   for (let r = 0; r < modules; r += 1) {
     for (let c = 0; c < modules; c += 1) if (code.isDark(r, c)) g.fillRect(pad + c * cell, pad + r * cell, cell, cell);
   }
-  canvas.toBlob((blob) => download('black-calf-menu-qr.png', blob));
+  const logo = new Image();
+  logo.onload = () => {
+    const box = modules * cell * LOGO_SHARE;
+    const pad2 = box * 0.14;
+    const at = (canvas.width - box) / 2;
+    g.fillStyle = '#fff';
+    g.beginPath();
+    g.roundRect(at - pad2, at - pad2, box + pad2 * 2, box + pad2 * 2, pad2 * 1.5);
+    g.fill();
+    g.drawImage(logo, at, at, box, box);
+    canvas.toBlob((blob) => download('black-calf-menu-qr.png', blob));
+  };
+  logo.onerror = () => canvas.toBlob((blob) => download('black-calf-menu-qr.png', blob));
+  logo.src = LOGO;
 }
 
 form.url.value = baseUrl;
@@ -77,7 +111,7 @@ form.addEventListener('input', draw);
 form.addEventListener('submit', (event) => event.preventDefault());
 document.querySelector('[data-js="print"]').addEventListener('click', () => window.print());
 document.querySelector('[data-js="svg"]').addEventListener('click', () => {
-  download('black-calf-menu-qr.svg', new Blob([svgFor(makeCode(menuUrl()))], { type: 'image/svg+xml' }));
+  download('black-calf-menu-qr.svg', new Blob([svgWithLogo(makeCode(menuUrl()))], { type: 'image/svg+xml' }));
 });
 document.querySelector('[data-js="png"]').addEventListener('click', downloadPng);
 draw();
