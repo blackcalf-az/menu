@@ -15,20 +15,18 @@
   .btn--ghost { background: var(--color-surface-2); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-line-strong); }
   .qr-sheet { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); }
   .qr-card {
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 90mm; height: 120mm;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7mm; width: 90mm; height: 120mm;
     padding: 7mm; border-radius: 6mm; background: var(--color-bg); border: 1px solid var(--color-line-strong); text-align: center;
   }
-  .qr-card__brand { display: flex; align-items: center; gap: 3mm; font: 800 6mm/1 var(--font-display); letter-spacing: .06em; }
-  .qr-card__brand img { width: 11mm; height: 11mm; }
   .qr-card__code { position: relative; padding: 3mm; border-radius: 3mm; background: #fff; line-height: 0; }
   .qr-card__logo {
-    position: absolute; inset: 0; margin: auto; width: 12mm; height: 12mm; padding: 1.5mm;
+    position: absolute; inset: 0; margin: auto; width: 17.5mm; height: 17.5mm; padding: 1.2mm;
     border-radius: 3mm; background: #fff; box-sizing: content-box;
   }
-  .qr-card__code svg { width: 55mm; height: 55mm; }
+  .qr-card__code svg { width: 60mm; height: 60mm; }
   .qr-card__scan { font: 800 7mm/1.1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--color-accent); }
   .qr-card__insta { display: flex; align-items: center; gap: 2mm; font: 700 4.2mm/1 var(--font-text); color: var(--color-text); }
-  .qr-card__insta-ico { width: 5.5mm; height: 5.5mm; }
+  .qr-card__insta-ico { width: 6mm; height: 6mm; }
   @media print {
     @page { size: A4; margin: 10mm; }
     html, body { background: #fff; }

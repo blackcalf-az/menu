@@ -2,8 +2,8 @@
 import { html, mount } from './views.js?v=2026-11-25-r13';
 
 const MAX_CARDS = 48;
-const LOGO = 'assets/logo.svg';
-const LOGO_SHARE = 0.22; // logo width as a share of the code; level H tolerates it
+const LOGO = 'assets/logo-mark.svg'; // bull in brand ember, no background
+const LOGO_SHARE = 0.29; // logo width as a share of the code; level H tolerates it
 const form = document.querySelector('[data-js="form"]');
 const sheet = document.querySelector('[data-js="sheet"]');
 const baseUrl = location.href.replace(/qr\.html.*$/, '');
@@ -25,12 +25,17 @@ function makeCode(text) {
 /** The library returns SVG markup built only from numbers; the URL is not embedded in it. */
 const svgFor = (code) => code.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
 
-/** Instagram glyph, drawn inline so it prints crisp and needs no extra file. */
-const INSTA = html`<svg class="qr-card__insta-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>`;
+/** Instagram mark in its brand gradient, inline so it prints crisp and needs no extra file. */
+const INSTA = html`<svg class="qr-card__insta-ico" viewBox="0 0 24 24" aria-hidden="true">
+  <defs><radialGradient id="qr-insta-g" cx="0.3" cy="1.07" r="1.3">
+    <stop offset="0" stop-color="#FDD576"/><stop offset=".26" stop-color="#FA8E37"/><stop offset=".6" stop-color="#E1306C"/><stop offset="1" stop-color="#5851DB"/>
+  </radialGradient></defs>
+  <rect x="1" y="1" width="22" height="22" rx="6.2" fill="url(#qr-insta-g)"/>
+  <rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/>
+  <circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg>`;
 
 function card(svg) {
   return html`<article class="qr-card">
-    <div class="qr-card__brand"><img src="${LOGO}" alt="" width="42" height="42">BLACK CALF</div>
     <div class="qr-card__code">${svg}<img class="qr-card__logo" src="${LOGO}" alt=""></div>
     <p class="qr-card__scan">Menu</p>
     <p class="qr-card__insta">${INSTA}<span>blackcalf.az</span></p>
