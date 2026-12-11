@@ -20,8 +20,8 @@
   }
   .qr-card__code { position: relative; padding: 3mm; border-radius: 3mm; background: #fff; line-height: 0; }
   .qr-card__logo {
-    position: absolute; inset: 0; margin: auto; width: 17.5mm; height: 17.5mm; padding: 1.2mm;
-    border-radius: 3mm; background: #fff; box-sizing: content-box;
+    position: absolute; inset: 0; margin: auto; width: 19mm; height: 19mm; padding: 1mm; /* 21 mm circle on a 60 mm code, see BADGE in qr.js */
+    border-radius: 50%; background: #fff; box-sizing: content-box; box-shadow: 0 0 0 .27mm var(--color-accent);
   }
   .qr-card__code svg { width: 60mm; height: 60mm; }
   .qr-card__scan { font: 800 7mm/1.1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--color-accent); }

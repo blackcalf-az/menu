@@ -3,7 +3,11 @@ import { html, mount } from './views.js?v=2026-11-25-r13';
 
 const MAX_CARDS = 48;
 const LOGO = 'assets/logo-mark.svg'; // bull in brand ember, no background
-const LOGO_SHARE = 0.29; // logo width as a share of the code; level H tolerates it
+// Centre badge, as shares of the code width (level H tolerates it): white circle, thin ember ring, bull inside.
+const BADGE = 0.35;
+const LOGO_SHARE = 0.317;
+const RING = 0.009;
+const RING_COLOR = '#CC4318';
 const form = document.querySelector('[data-js="form"]');
 const sheet = document.querySelector('[data-js="sheet"]');
 const baseUrl = location.href.replace(/qr\.html.*$/, '');
@@ -65,10 +69,10 @@ function svgWithLogo(code) {
   const svg = svgFor(code);
   if (!logoText) return svg;
   const box = size * LOGO_SHARE;
-  const pad = box * 0.14;
   const at = (size - box) / 2;
+  const mid = size / 2;
   const data = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(logoText)))}`;
-  const overlay = `<rect x="${at - pad}" y="${at - pad}" width="${box + pad * 2}" height="${box + pad * 2}" rx="${pad * 1.5}" fill="#fff"/>`
+  const overlay = `<circle cx="${mid}" cy="${mid}" r="${size * BADGE / 2}" fill="#fff" stroke="${RING_COLOR}" stroke-width="${size * RING}"/>`
     + `<image href="${data}" x="${at}" y="${at}" width="${box}" height="${box}"/>`;
   return svg.replace(/<\/svg>\s*$/, `${overlay}</svg>`);
 }
@@ -97,13 +101,16 @@ function downloadPng() {
   }
   const logo = new Image();
   logo.onload = () => {
-    const box = modules * cell * LOGO_SHARE;
-    const pad2 = box * 0.14;
+    const span = modules * cell;
+    const box = span * LOGO_SHARE;
     const at = (canvas.width - box) / 2;
     g.fillStyle = '#fff';
     g.beginPath();
-    g.roundRect(at - pad2, at - pad2, box + pad2 * 2, box + pad2 * 2, pad2 * 1.5);
+    g.arc(canvas.width / 2, canvas.width / 2, span * BADGE / 2, 0, Math.PI * 2);
     g.fill();
+    g.lineWidth = span * RING;
+    g.strokeStyle = RING_COLOR;
+    g.stroke();
     g.drawImage(logo, at, at, box, box);
     canvas.toBlob((blob) => download('black-calf-menu-qr.png', blob));
   };
